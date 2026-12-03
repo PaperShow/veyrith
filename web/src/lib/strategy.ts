@@ -4,7 +4,8 @@
 export type Ind =
   | "open" | "high" | "low" | "close" | "volume"
   | "sma" | "ema" | "rsi" | "atr" | "roc" | "vol_sma" | "bb_upper" | "bb_lower"
-  | "macd" | "macd_signal" | "highest" | "lowest";
+  | "macd" | "macd_signal" | "highest" | "lowest"
+  | "days_to_results" | "days_since_results" | "days_since_ex_div" | "sentiment" | "news_count";
 
 export type Operand = { ind: Ind; period?: number; mult?: number; k?: number } | { value: number };
 export type Op = ">" | "<" | ">=" | "<=" | "crosses_above" | "crosses_below";
@@ -56,6 +57,12 @@ export const IND_META: Record<Ind, { label: string; period?: number }> = {
   macd_signal: { label: "MACD signal" },
   highest: { label: "Highest high (prev)", period: 20 },
   lowest: { label: "Lowest low (prev)", period: 20 },
+  // Events & news (M3). Days read 999 when no event is near; news is unknown before collection began.
+  days_to_results: { label: "Days to results" },
+  days_since_results: { label: "Days since results" },
+  days_since_ex_div: { label: "Days since ex-dividend" },
+  sentiment: { label: "News sentiment (avg)", period: 5 },
+  news_count: { label: "News count", period: 3 },
 };
 
 export const OP_LABEL: Record<Op, string> = {

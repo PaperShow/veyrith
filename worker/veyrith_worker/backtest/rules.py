@@ -18,7 +18,17 @@ OPERANDS = {
     "roc": (True, 63), "vol_sma": (True, 20), "bb_upper": (True, 20), "bb_lower": (True, 20),
     "macd": (False, None), "macd_signal": (False, None),
     "highest": (True, 20), "lowest": (True, 20),
+    # M3: events and news (see Evaluator.extra)
+    "days_to_results": (False, None), "days_since_results": (False, None), "days_since_ex_div": (False, None),
+    "sentiment": (True, 5), "news_count": (True, 3),
 }
+EVENT_OPERANDS = {"days_to_results", "days_since_results", "days_since_ex_div"}
+NEWS_OPERANDS = {"sentiment", "news_count"}
+# Results dates are usually announced 1–3 weeks ahead, but the legal minimum notice is short.
+# "Days to results" only counts down within this many sessions, to limit look-ahead.
+MAX_DAYS_TO_RESULTS = 10
+# Value for "no event within range / none yet", so "days_to_results > 3" reads naturally (true when far away).
+FAR = 999.0
 OPS = {">", "<", ">=", "<=", "crosses_above", "crosses_below"}
 MAX_PERIOD = 400
 
@@ -129,11 +139,54 @@ def atr(df: pd.DataFrame, n: int = 14) -> pd.Series:
     return _wilder(tr, n)
 
 
-class Evaluator:
-    """Computes operands for one symbol's bars, caching each series."""
+def uses(defn: Dict[str, Any], names: set) -> bool:
+    """True if any condition or the ranking uses one of these operands."""
+    def ops(o):
+        return isinstance(o, dict) and o.get("ind") in names
+    for key in ("entry", "exit"):
+        g = defn.get(key) or {}
+        for c in g.get("all", g.get("any", [])):
+            if ops(c.get("left")) or ops(c.get("right")):
+                return True
+    return ops((defn.get("rank") or {}).get("by"))
 
-    def __init__(self, df: pd.DataFrame):
+
+def _sessions_between(index: pd.DatetimeIndex, dates: List[pd.Timestamp]) -> tuple:
+    """For each bar: sessions since the last date on/before it, and until the next date on/after it."""
+    n = len(index)
+    since = np.full(n, np.nan)
+    until = np.full(n, np.nan)
+    if not dates:
+        return since, until
+    pos = np.array(sorted(set(int(index.searchsorted(d)) for d in dates)))  # first bar on/after each date
+    pos = pos[pos < n]
+    beyond = [d for d in dates if d > index[-1]]
+    i = np.arange(n)
+    if len(pos):
+        k = np.searchsorted(pos, i, side="right") - 1          # last event bar <= i
+        has_prev = k >= 0
+        since[has_prev] = i[has_prev] - pos[k[has_prev]]
+        j = np.searchsorted(pos, i, side="left")                # first event bar >= i
+        has_next = j < len(pos)
+        until[has_next] = pos[j[has_next]] - i[has_next]
+    else:
+        has_next = np.zeros(n, dtype=bool)
+    if beyond:  # next date after the last bar: count business days ahead
+        extra = int(np.busday_count(index[-1].date(), min(beyond).date()))
+        until[~has_next] = (n - 1 - i[~has_next]) + extra
+    return since, until
+
+
+class Evaluator:
+    """Computes operands for one symbol's bars, caching each series.
+
+    `extra` carries M3 data for this symbol: {"results": [Timestamp], "ex_div": [Timestamp],
+    "news": DataFrame(index=session date, columns score_sum, scored, count), "news_start": Timestamp}.
+    """
+
+    def __init__(self, df: pd.DataFrame, extra: Optional[Dict[str, Any]] = None):
         self.df = df
+        self.extra = extra or {}
         self._cache: Dict[tuple, pd.Series] = {}
 
     def operand(self, spec: Any) -> pd.Series:
@@ -178,6 +231,27 @@ class Evaluator:
             return df["high"].rolling(p).max().shift(1)
         if ind == "lowest":
             return df["low"].rolling(p).min().shift(1)
+        if ind in EVENT_OPERANDS:
+            key = "results" if "results" in ind else "ex_div"
+            since, until = _sessions_between(df.index, self.extra.get(key, []))
+            if ind == "days_to_results":
+                until[np.isnan(until) | (until > MAX_DAYS_TO_RESULTS)] = FAR
+                return pd.Series(until, index=df.index)
+            since[np.isnan(since)] = FAR
+            return pd.Series(since, index=df.index)
+        if ind in NEWS_OPERANDS:
+            news = self.extra.get("news")
+            start = self.extra.get("news_start")
+            if news is None or start is None:
+                return pd.Series(np.nan, index=df.index)
+            daily = news.reindex(df.index).fillna(0.0)
+            if ind == "news_count":
+                out = daily["count"].rolling(p).sum()
+            else:
+                scored = daily["scored"].rolling(p).sum()
+                out = daily["score_sum"].rolling(p).sum() / scored.where(scored > 0)
+            # No data before collection started: unknown, not "no news"
+            return out.where(df.index >= start + pd.tseries.offsets.BDay(p - 1))
         raise RuleError(f"unknown indicator {ind}")
 
     def condition(self, cond: Dict[str, Any]) -> pd.Series:
@@ -215,9 +289,9 @@ class Evaluator:
         return out
 
 
-def signals(df: pd.DataFrame, defn: Dict[str, Any]) -> Dict[str, pd.Series]:
+def signals(df: pd.DataFrame, defn: Dict[str, Any], extra: Optional[Dict[str, Any]] = None) -> Dict[str, pd.Series]:
     """Entry/exit booleans, ATR for stops/trailing, and the ranking score for one symbol."""
-    ev = Evaluator(df)
+    ev = Evaluator(df, extra)
     stop = defn.get("stop") or {}
     atr_period = stop.get("period", 14) if stop.get("type") == "atr" else 14
     rank = defn.get("rank") or {"by": {"ind": "roc", "period": 63}, "order": "desc"}

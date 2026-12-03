@@ -61,7 +61,57 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
       required: ["symbols"],
     },
   },
+  {
+    name: "get_news",
+    description:
+      "Recent news headlines for one stock, newest first: title, source, link, publish time (UTC), the trading session it belongs to (after 15:30 IST counts toward the next session), category (results, dividend, rating, order, deal, fundraise, management, regulatory, pledge, other) and sentiment where the model is confident. Headlines only, from publisher feeds and news search — not exchange filings. Also returns the stock's results/dividend dates and 3-day news counts.",
+    input_schema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "NSE symbol" },
+        days: { type: "integer", description: "Look back this many days, 1–30. Default 7." },
+        category: { type: "string", description: "Optional category filter" },
+        limit: { type: "integer", description: "1–40, default 20" },
+      },
+      required: ["symbol"],
+    },
+  },
+  {
+    name: "get_events",
+    description:
+      "Quarterly results dates and ex-dividend dates. With a symbol: that stock's recent and upcoming events. Without: all events in the next N days across the covered universe (e.g. 'results this week'). 'date' is the IST announcement day; 'session_date' is the first trading session that can react to it.",
+    input_schema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Optional NSE symbol" },
+        upcoming_days: { type: "integer", description: "Without a symbol: window ahead, 1–60. Default 14." },
+      },
+    },
+  },
+  {
+    name: "search_news",
+    description: "Search recent headlines across the covered universe by keyword (e.g. 'SEBI', 'order win', 'crude'). Returns matching headlines with their tagged stocks.",
+    input_schema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Keyword or phrase, 2–60 characters" },
+        days: { type: "integer", description: "1–30, default 7" },
+      },
+      required: ["query"],
+    },
+  },
 ];
+
+function daysAgoIso(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
+
+function newsRow(r: Record<string, any>) {
+  return {
+    title: r.title, source: r.source, url: r.url, published_at: r.published_at, session_date: r.session_date,
+    category: r.category, sentiment: r.sentiment_label ?? null, score: r.sentiment_score ?? null,
+  };
+}
 
 type Input = Record<string, unknown>;
 
@@ -154,6 +204,53 @@ export async function runTool(db: SupabaseClient, name: string, raw: unknown): P
       const found = (data ?? []).map(compactRow);
       const missing = list.filter((s) => !found.some((r) => r.symbol === s));
       return { rows: found, missing };
+    }
+
+    case "get_news": {
+      const s = sym(input.symbol);
+      const days = clampInt(input.days, 1, 30, 7);
+      const limit = clampInt(input.limit, 1, 40, 20);
+      let q = db.from("news_feed").select("*").eq("symbol", s).gte("confidence", 0.8)
+        .gte("published_at", daysAgoIso(days)).order("published_at", { ascending: false }).limit(limit);
+      if (typeof input.category === "string" && /^[a-z_]{2,20}$/.test(input.category)) q = q.eq("category", input.category);
+      const [news, summary] = await Promise.all([q, db.from("news_summary").select("*").eq("symbol", s).maybeSingle()]);
+      if (news.error) throw new Error(news.error.message);
+      return { symbol: s, window_days: days, summary: summary.data ?? null, items: (news.data ?? []).map(newsRow) };
+    }
+
+    case "get_events": {
+      if (typeof input.symbol === "string" && input.symbol) {
+        const s = sym(input.symbol);
+        const since = new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10);
+        const { data, error } = await db.from("corporate_events").select("type,date,session_date,detail")
+          .eq("symbol", s).gte("date", since).order("date");
+        if (error) throw new Error(error.message);
+        return { symbol: s, events: data };
+      }
+      const days = clampInt(input.upcoming_days, 1, 60, 14);
+      const today = new Date().toISOString().slice(0, 10);
+      const until = new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+      const { data, error } = await db.from("corporate_events").select("symbol,type,date,session_date,detail")
+        .gte("date", today).lte("date", until).order("date");
+      if (error) throw new Error(error.message);
+      return { window: [today, until], events: data };
+    }
+
+    case "search_news": {
+      const qtext = typeof input.query === "string" ? input.query.trim() : "";
+      if (qtext.length < 2 || qtext.length > 60) throw new Error("query must be 2–60 characters");
+      const days = clampInt(input.days, 1, 30, 7);
+      const pattern = `%${qtext.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
+      const { data, error } = await db.from("news_feed").select("*").ilike("title", pattern).gte("confidence", 0.8)
+        .gte("published_at", daysAgoIso(days)).order("published_at", { ascending: false }).limit(80);
+      if (error) throw new Error(error.message);
+      const byId = new Map<string, Record<string, any>>();
+      for (const r of data ?? []) {
+        const e = byId.get(r.id) ?? { ...newsRow(r), symbols: [] as string[] };
+        e.symbols.push(r.symbol);
+        byId.set(r.id, e);
+      }
+      return { query: qtext, window_days: days, items: [...byId.values()].slice(0, 30) };
     }
 
     default:

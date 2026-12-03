@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { StockTable } from "../components/StockTable";
 import { CardTitle, Chip, ErrorNote, Label, Skeleton } from "../components/ui";
 import { useMarketData } from "../lib/overview";
-import type { OverviewRow } from "../lib/types";
+import type { NewsSummary, OverviewRow } from "../lib/types";
 
 interface Filters {
   trend: string;
@@ -13,9 +13,11 @@ interface Filters {
   rsiMax: string;
   peMax: string;
   roeMin: string; // percent
+  resultsWithin: string; // days
+  newsTone: string; // "", "positive", "negative", "active"
 }
 
-const EMPTY: Filters = { trend: "", momentum: "", sector: "", pattern: "", rsiMin: "", rsiMax: "", peMax: "", roeMin: "" };
+const EMPTY: Filters = { trend: "", momentum: "", sector: "", pattern: "", rsiMin: "", rsiMax: "", peMax: "", roeMin: "", resultsWithin: "", newsTone: "" };
 
 const PRESETS: { name: string; hint: string; f: Partial<Filters> }[] = [
   { name: "Uptrend pullbacks", hint: "Uptrend, RSI 40–55", f: { trend: "Uptrend", rsiMin: "40", rsiMax: "55" } },
@@ -23,13 +25,23 @@ const PRESETS: { name: string; hint: string; f: Partial<Filters> }[] = [
   { name: "Volatility squeeze", hint: "Bollinger width at 6-month low", f: { pattern: "bb_squeeze" } },
   { name: "Oversold, profitable", hint: "RSI ≤ 35, ROE ≥ 15%", f: { rsiMax: "35", roeMin: "15" } },
   { name: "Higher lows", hint: "Rising swing structure", f: { pattern: "higher_lows" } },
+  { name: "Results within 30 days", hint: "Upcoming quarterly results", f: { resultsWithin: "30" } },
+  { name: "Negative news (3d)", hint: "≥ 3 confidently negative headlines in 3 days", f: { newsTone: "negative" } },
 ];
 
 const num = (s: string) => (s.trim() === "" ? null : Number(s));
 
-function apply(rows: OverviewRow[], f: Filters) {
+function apply(rows: OverviewRow[], f: Filters, news: Map<string, NewsSummary> | null) {
   const rsiMin = num(f.rsiMin), rsiMax = num(f.rsiMax), peMax = num(f.peMax), roeMin = num(f.roeMin);
+  const within = num(f.resultsWithin);
+  const today = new Date().toISOString().slice(0, 10);
+  const until = within != null ? new Date(Date.now() + within * 86_400_000).toISOString().slice(0, 10) : null;
   return rows.filter((r) => {
+    const n = news?.get(r.symbol);
+    if (until && !(n?.next_results && n.next_results >= today && n.next_results <= until)) return false;
+    if (f.newsTone === "negative" && !(n && n.negative_3d >= 3)) return false;
+    if (f.newsTone === "positive" && !(n && n.sentiment_3d != null && n.sentiment_3d > 0.2)) return false;
+    if (f.newsTone === "active" && !(n && n.news_3d >= 10)) return false;
     if (f.trend && r.trend !== f.trend) return false;
     if (f.momentum && r.momentum !== f.momentum) return false;
     if (f.sector && r.sector !== f.sector) return false;
@@ -68,7 +80,7 @@ function NumberField({ label, value, onChange, placeholder }: { label: string; v
 }
 
 export function ScreenerPage() {
-  const { overview } = useMarketData();
+  const { overview, newsSummary } = useMarketData();
   const rows = overview.data ?? [];
   const [f, setF] = useState<Filters>(EMPTY);
   const set = (k: keyof Filters) => (v: string) => setF((p) => ({ ...p, [k]: v }));
@@ -79,14 +91,14 @@ export function ScreenerPage() {
     rows.forEach((r) => r.patterns.forEach((p) => m.set(p.key, p.name.replace(/^(Above|Below) 50-DMA$/, "50-DMA streak"))));
     return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [rows]);
-  const results = useMemo(() => apply(rows, f), [rows, f]);
+  const results = useMemo(() => apply(rows, f, newsSummary.data), [rows, f, newsSummary.data]);
   const active = Object.values(f).some(Boolean);
 
   return (
     <>
       <div className="flex flex-col gap-1">
         <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Screener</h1>
-        <Label className="text-[13px]">Filter Nifty 50 by computed state, patterns and fundamentals</Label>
+        <Label className="text-[13px]">Filter Nifty 50 by computed state, patterns, fundamentals, news and results dates</Label>
       </div>
 
       <section className="card flex flex-col gap-5 px-5 py-[18px]">
@@ -105,6 +117,10 @@ export function ScreenerPage() {
               Clear filters
             </button>
           )}
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+          <Select label="Results within" value={f.resultsWithin} onChange={set("resultsWithin")} options={[["7", "7 days"], ["14", "14 days"], ["30", "30 days"], ["60", "60 days"]]} />
+          <Select label="News (last 3 days)" value={f.newsTone} onChange={set("newsTone")} options={[["active", "Busy (≥ 10 headlines)"], ["positive", "Positive tone"], ["negative", "≥ 3 negative headlines"]]} />
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-8">
           <Select label="Trend" value={f.trend} onChange={set("trend")} options={[["Uptrend", "Uptrend"], ["Mixed", "Mixed"], ["Downtrend", "Downtrend"]]} />

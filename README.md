@@ -83,6 +83,16 @@ Or from the command line, with no app involved:
 
 Spec, engine rules and first results: [docs/milestone-2-strategy-lab.md](docs/milestone-2-strategy-lab.md).
 
+### News and events (M3)
+
+```bash
+cd worker
+.venv/bin/python -m veyrith_worker.news --target both --events     # one run (first run downloads FinBERT, ~440 MB)
+.venv/bin/python -m veyrith_worker.news --target both --watch      # keep collecting: 15 min in market hours, hourly otherwise
+```
+
+Spec, accuracy measurements and limits: [docs/milestone-3-news-and-sentiment.md](docs/milestone-3-news-and-sentiment.md).
+
 ### Daily updates
 
 Run the worker after market close (after ~16:00 IST, so it doesn't pick up a partial day):
@@ -113,6 +123,8 @@ Implement `DataProvider` in `worker/veyrith_worker/providers/` (`get_daily_bars`
 | `web/src/lib/data.ts` | Data access, local JSON or Supabase |
 
 ## Roadmap
+
+Full specs for every milestone, with decisions to review: [docs/README.md](docs/README.md).
 
 - **M0–M1:** data pipeline, Analyze workspace, screener, Claude analyst
 - **M2 (built):** Strategy Lab, with a rule builder, a backtest engine with Indian costs, walk-forward validation and analyst critique

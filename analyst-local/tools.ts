@@ -57,7 +57,27 @@ const fail = (e: unknown) => ({ content: [{ type: "text" as const, text: String(
 
 const r2 = (x: number | null | undefined) => (x == null ? null : Math.round(x * 100) / 100);
 
-export const TOOL_NAMES = ["get_stock_snapshot", "get_price_history", "screen_stocks", "compare_stocks"];
+export const TOOL_NAMES = ["get_stock_snapshot", "get_price_history", "screen_stocks", "compare_stocks", "get_news", "get_events", "search_news"];
+
+const NEWS_DIR = join(DEMO_DIR, "news");
+
+async function newsDoc(symbol: string): Promise<{ items: Row[]; events: Row[] }> {
+  try {
+    return JSON.parse(await readFile(join(NEWS_DIR, `${symbol.replace(/&/g, "_")}.json`), "utf8"));
+  } catch {
+    throw new Error("No news collected yet. Run: python -m veyrith_worker.news");
+  }
+}
+
+const newsRow = (r: Row) => ({
+  title: r.title, source: r.source, url: r.url, published_at: r.published_at, session_date: r.session_date,
+  category: r.category, sentiment: r.sentiment_label ?? null, score: r.sentiment_score ?? null,
+});
+
+const confidentFor = (r: Row, symbol: string) =>
+  (r.symbols ?? []).some((m: Row) => m.symbol === symbol && m.confidence >= 0.8);
+
+const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString();
 
 export const localTools = [
   tool(
@@ -144,6 +164,92 @@ export const localTools = [
         if (list.length < 2 || list.length > 6) throw new Error("Provide 2–6 symbols.");
         const rows = (await overview()).filter((r) => list.includes(r.symbol)).map(compactRow);
         return ok({ rows, missing: list.filter((s) => !rows.some((r) => r.symbol === s)) });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+  tool(
+    "get_news",
+    "Recent news headlines for one stock, newest first: title, source, link, publish time (UTC), the trading session it belongs to (after 15:30 IST counts toward the next session), category (results, dividend, rating, order, deal, fundraise, management, regulatory, pledge, other) and sentiment where the model is confident. Headlines only, from publisher feeds and news search — not exchange filings. Also returns the stock's results/dividend dates and 3-day news counts.",
+    {
+      symbol: z.string().describe("NSE symbol"),
+      days: z.number().int().optional().describe("Look back this many days, 1–30. Default 7."),
+      category: z.string().optional().describe("Optional category filter"),
+      limit: z.number().int().optional().describe("1–40, default 20"),
+    },
+    async ({ symbol, days, category, limit }) => {
+      try {
+        const s = sym(symbol);
+        const since = daysAgo(Math.min(30, Math.max(1, Math.round(days ?? 7))));
+        const doc = await newsDoc(s);
+        const items = doc.items
+          .filter((r) => confidentFor(r, s) && r.published_at >= since && (!category || r.category === category))
+          .slice(0, Math.min(40, Math.max(1, Math.round(limit ?? 20))))
+          .map(newsRow);
+        const summary = (JSON.parse(await readFile(join(NEWS_DIR, "summary.json"), "utf8")) as Row[]).find((r) => r.symbol === s) ?? null;
+        return ok({ symbol: s, summary, items });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+  tool(
+    "get_events",
+    "Quarterly results dates and ex-dividend dates. With a symbol: that stock's recent and upcoming events. Without: all events in the next N days across the covered universe (e.g. 'results this week'). 'date' is the IST announcement day; 'session_date' is the first trading session that can react to it.",
+    {
+      symbol: z.string().optional().describe("Optional NSE symbol"),
+      upcoming_days: z.number().int().optional().describe("Without a symbol: window ahead, 1–60. Default 14."),
+    },
+    async ({ symbol, upcoming_days }) => {
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        if (symbol) {
+          const s = sym(symbol);
+          const since = new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10);
+          const events = (await newsDoc(s)).events.filter((e) => e.date >= since)
+            .map((e) => ({ type: e.type, date: e.date, session_date: e.session_date, detail: e.detail }));
+          return ok({ symbol: s, events });
+        }
+        const until = new Date(Date.now() + Math.min(60, Math.max(1, Math.round(upcoming_days ?? 14))) * 86_400_000).toISOString().slice(0, 10);
+        const out: Row[] = [];
+        for (const r of await overview()) {
+          for (const e of (await newsDoc(r.symbol).catch(() => ({ events: [] as Row[], items: [] }))).events) {
+            if (e.date >= today && e.date <= until) out.push({ symbol: r.symbol, type: e.type, date: e.date, session_date: e.session_date, detail: e.detail });
+          }
+        }
+        out.sort((a, b) => a.date.localeCompare(b.date));
+        return ok({ window: [today, until], events: out });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+  tool(
+    "search_news",
+    "Search recent headlines across the covered universe by keyword (e.g. 'SEBI', 'order win', 'crude'). Returns matching headlines with their tagged stocks.",
+    {
+      query: z.string().describe("Keyword or phrase, 2–60 characters"),
+      days: z.number().int().optional().describe("1–30, default 7"),
+    },
+    async ({ query, days }) => {
+      try {
+        const q = query.trim().toLowerCase();
+        if (q.length < 2 || q.length > 60) throw new Error("query must be 2–60 characters");
+        const since = daysAgo(Math.min(30, Math.max(1, Math.round(days ?? 7))));
+        const seen = new Map<string, Row>();
+        for (const r of await overview()) {
+          for (const it of (await newsDoc(r.symbol).catch(() => ({ items: [] as Row[], events: [] }))).items) {
+            if (it.published_at < since || !it.title.toLowerCase().includes(q)) continue;
+            const syms = (it.symbols ?? []).filter((m: Row) => m.confidence >= 0.8).map((m: Row) => m.symbol);
+            if (syms.length) seen.set(it.id, { ...newsRow(it), symbols: syms });
+          }
+        }
+        const items = [...seen.values()].sort((a, b) => b.published_at.localeCompare(a.published_at)).slice(0, 30);
+        return ok({ query: q, items });
       } catch (e) {
         return fail(e);
       }

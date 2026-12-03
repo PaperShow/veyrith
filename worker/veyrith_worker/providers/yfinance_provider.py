@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import logging
 import math
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
 import pandas as pd
@@ -24,6 +24,17 @@ INDICES = [
     ("^CNXIT", "NIFTY IT", "NSE"),
     ("^INDIAVIX", "INDIA VIX", "NSE"),
 ]
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def _drop_live_bar(df: pd.DataFrame) -> pd.DataFrame:
+    """During market hours Yahoo returns today's still-forming bar; EOD logic must not see it."""
+    now = datetime.now(IST)
+    if len(df) and df.index[-1].date() == now.date() and (now.hour, now.minute) < (15, 45):
+        return df.iloc[:-1]
+    return df
 
 
 def _yf_symbol(nse_symbol: str) -> str:
@@ -60,7 +71,7 @@ class YFinanceProvider(DataProvider):
                 log.warning("empty series for %s", sym)
                 continue
             df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-            out[sym] = df.astype({"volume": "int64"})
+            out[sym] = _drop_live_bar(df).astype({"volume": "int64"})
         return out
 
     def get_fundamentals(self, symbol: str) -> Optional[dict]:
@@ -98,6 +109,7 @@ class YFinanceProvider(DataProvider):
             close = close.iloc[:, 0]
         close = close.dropna()
         close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+        close = _drop_live_bar(close.to_frame()).iloc[:, 0]
         close.name = "NIFTY 50"
         return close
 

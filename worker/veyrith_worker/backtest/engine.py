@@ -22,6 +22,9 @@ from .costs import CostModel
 class MarketData:
     frames: Dict[str, pd.DataFrame]   # per-symbol adjusted OHLCV on its own trading dates
     benchmark: pd.Series              # NIFTY 50 close; its index is the trading calendar
+    # M3 (optional): per-symbol events / daily news, see rules.Evaluator
+    extras: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    news_start: Optional[pd.Timestamp] = None
 
     @property
     def calendar(self) -> pd.DatetimeIndex:
@@ -52,7 +55,7 @@ def prepare(data: MarketData, defn: Dict[str, Any]) -> Prepared:
     ext = np.zeros((T, N), dtype=bool)
     for j, s in enumerate(syms):
         df = data.frames[s]
-        sig = rules.signals(df, defn)
+        sig = rules.signals(df, defn, getattr(data, "extras", {}).get(s))
         aligned = df.reindex(cal)
         arr["O"][:, j] = aligned["open"].to_numpy(float)
         arr["H"][:, j] = aligned["high"].to_numpy(float)

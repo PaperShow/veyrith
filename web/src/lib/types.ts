@@ -109,6 +109,44 @@ export interface OverviewRow
     Pick<Snapshot, "as_of" | "last_close" | "change" | "change_pct" | "trend" | "momentum" | "volatility" | "volume_state" | "support" | "resistance" | "patterns" | "stats">,
     Partial<Pick<Fundamentals, "market_cap" | "pe" | "pb" | "roe" | "debt_to_equity" | "revenue_growth" | "earnings_growth" | "dividend_yield" | "beta">> {}
 
+export interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  source: string;
+  published_at: string;
+  session_date: string;
+  category: string;
+  sentiment_score: number | null;
+  sentiment_label: "positive" | "negative" | "neutral" | null;
+  symbols?: { symbol: string; confidence: number }[];
+}
+
+export interface CorporateEvent {
+  symbol?: string;
+  type: "results" | "ex_dividend";
+  date: string;
+  session_date: string;
+  detail: string | null;
+}
+
+export interface NewsSummary {
+  symbol: string;
+  next_results: string | null;
+  last_results: string | null;
+  next_ex_dividend: string | null;
+  last_ex_dividend: string | null;
+  news_3d: number;
+  negative_3d: number;
+  sentiment_3d: number | null;
+  sentiment_7d: number | null;
+}
+
+export interface StockNews {
+  items: NewsItem[];
+  events: CorporateEvent[];
+}
+
 export interface IndexQuote {
   symbol: string;
   name: string;

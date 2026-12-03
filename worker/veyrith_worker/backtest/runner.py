@@ -21,6 +21,16 @@ WARNINGS = [
 ]
 
 
+def _m3_warnings(defn: Dict[str, Any], data: MarketData) -> List[str]:
+    out = []
+    if rules.uses(defn, rules.NEWS_OPERANDS):
+        start = data.news_start.date().isoformat() if data.news_start is not None else "not yet"
+        out.append(f"News conditions only have data since news collection began ({start}); before that they are treated as unknown, so the rule cannot fire. Backtest periods before then say nothing about the news rule.")
+    if rules.uses(defn, rules.EVENT_OPERANDS):
+        out.append(f"Results dates come from Yahoo Finance (actual dates, not original announcements). 'Days to results' only counts down within {rules.MAX_DAYS_TO_RESULTS} sessions of the date (otherwise it reads 999) to limit look-ahead; postponed meetings are not modelled.")
+    return out
+
+
 def normalise_settings(s: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     s = dict(s or {})
     capital = s.get("capital", 1_000_000)
@@ -110,6 +120,6 @@ def run(defn: Dict[str, Any], settings: Optional[Dict[str, Any]], data: MarketDa
         "trades": res.trades[-MAX_TRADES_STORED:],
         "trades_truncated": len(res.trades) > MAX_TRADES_STORED,
         "walk_forward": wf,
-        "warnings": WARNINGS,
+        "warnings": WARNINGS + _m3_warnings(defn, data),
         "runtime_s": round(time.time() - t_start, 2),
     }

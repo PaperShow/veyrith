@@ -1,10 +1,10 @@
 import {
-  CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, createChart,
-  type IChartApi, type LineData, type Time, type UTCTimestamp,
+  CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, createChart, createSeriesMarkers,
+  type IChartApi, type LineData, type SeriesMarker, type Time, type UTCTimestamp,
 } from "lightweight-charts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { changeColor, longDate, pct, price, volume as fmtVolume } from "../lib/format";
-import type { Series, Snapshot } from "../lib/types";
+import type { CorporateEvent, Series, Snapshot } from "../lib/types";
 
 export type ChartMode = "Candles" | "Line";
 export type Overlay = "sma20" | "sma50" | "sma200" | "bb";
@@ -38,9 +38,11 @@ interface Props {
   sessions: number;
   showRsi: boolean;
   showLevels: boolean;
+  /** Results / ex-dividend events, drawn at the first session that could react. */
+  events?: CorporateEvent[];
 }
 
-export function PriceChart({ series, snapshot, mode, overlays, sessions, showRsi, showLevels }: Props) {
+export function PriceChart({ series, snapshot, mode, overlays, sessions, showRsi, showLevels, events = [] }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const last = series.date.length - 1;
@@ -126,6 +128,21 @@ export function PriceChart({ series, snapshot, mode, overlays, sessions, showRsi
         });
     }
 
+    // Corporate events: R = results, D = ex-dividend (only on dates with a bar)
+    if (events.length) {
+      const markers: SeriesMarker<Time>[] = events
+        .filter((e) => dateIndex.has(toTime(e.session_date) as number))
+        .map((e) => ({
+          time: toTime(e.session_date),
+          position: "aboveBar" as const,
+          shape: "circle" as const,
+          color: e.type === "results" ? "#9C8CFF" : "#F2CF7A",
+          text: e.type === "results" ? "R" : "D",
+          size: 0.6,
+        }));
+      if (markers.length) createSeriesMarkers(main, markers);
+    }
+
     // Volume (overlay at the bottom of the price pane)
     const vol = chart.addSeries(HistogramSeries, {
       priceScaleId: "vol", priceFormat: { type: "volume" }, priceLineVisible: false, lastValueVisible: false,
@@ -166,7 +183,7 @@ export function PriceChart({ series, snapshot, mode, overlays, sessions, showRsi
     };
     // sessions is applied separately below so range changes don't rebuild the chart
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [series, snapshot, mode, overlays, showRsi, showLevels, dateIndex]);
+  }, [series, snapshot, mode, overlays, showRsi, showLevels, dateIndex, events]);
 
   useEffect(() => {
     const n = series.date.length;

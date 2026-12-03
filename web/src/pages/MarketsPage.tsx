@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { IndexStrip } from "../components/IndexStrip";
+import { NewsList, dedupeSimilar } from "../components/NewsList";
+import { data } from "../lib/data";
+import { useAsync } from "../lib/useAsync";
 import { StockTable } from "../components/StockTable";
 import { CardTitle, ErrorNote, Label, Skeleton } from "../components/ui";
 import { changeColor, longDate, pct, price } from "../lib/format";
@@ -61,6 +64,8 @@ function Movers({ title, rows }: { title: string; rows: OverviewRow[] }) {
 
 export function MarketsPage() {
   const { overview } = useMarketData();
+  const latest = useAsync(() => data.latestNews(), []);
+  const upcoming = useAsync(() => data.upcomingEvents(45), []);
   const rows = overview.data ?? [];
   const trend = countBy(rows, "trend");
   const mom = countBy(rows, "momentum");
@@ -137,6 +142,31 @@ export function MarketsPage() {
           <div className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
             <Movers title="Top gainers" rows={byChange.slice(0, 5)} />
             <Movers title="Top losers" rows={byChange.slice(-5).reverse()} />
+          </div>
+
+          <div className="grid grid-cols-1 gap-[18px] xl:grid-cols-[2fr_1fr]">
+            <section className="card flex min-w-0 flex-col gap-2 px-5 py-[18px]" aria-label="Latest news">
+              <CardTitle aside="Nifty 50 · headlines">Latest news</CardTitle>
+              {latest.loading ? <Skeleton className="h-40" /> : <NewsList items={dedupeSimilar(latest.data ?? []).slice(0, 12)} showSymbols empty="No headlines collected yet. Run the news collector." />}
+            </section>
+            <section className="card flex flex-col gap-2 px-5 py-[18px]" aria-label="Upcoming results">
+              <CardTitle aside="Next 45 days">Upcoming results</CardTitle>
+              {(upcoming.data ?? []).filter((e) => e.type === "results").length === 0 && (
+                <p className="border-t border-line-soft pt-3 text-[13px] text-muted">No results dates announced in this window.</p>
+              )}
+              <div className="flex flex-col">
+                {(upcoming.data ?? []).filter((e) => e.type === "results").slice(0, 14).map((e) => (
+                  <Link
+                    key={`${e.symbol}${e.date}`}
+                    to={`/analyze/${encodeURIComponent(e.symbol!)}`}
+                    className="-mx-2 flex items-center justify-between rounded-lg border-t border-line-soft px-2 py-2 text-[13px] hover:bg-panel-2"
+                  >
+                    <span className="font-medium">{e.symbol}</span>
+                    <span className="num text-xs text-soft">{longDate(e.date)}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
           </div>
 
           <section className="card flex flex-col gap-3 px-2 py-[18px] sm:px-4">

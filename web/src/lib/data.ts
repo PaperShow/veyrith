@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { IndexQuote, OverviewRow, Series, StockDetail } from "./types";
+import type { CorporateEvent, IndexQuote, NewsItem, NewsSummary, OverviewRow, Series, StockDetail, StockNews } from "./types";
 
 const HISTORY_SESSIONS = 750;
 const INDICATOR_KEYS = [
@@ -26,12 +26,44 @@ export interface DataSource {
   indices(): Promise<IndexQuote[]>;
   overview(): Promise<OverviewRow[]>;
   stock(symbol: string): Promise<StockDetail>;
+  /** News (confident matches only) and corporate events for one stock. */
+  news(symbol: string): Promise<StockNews>;
+  /** Latest headlines across the universe, each with its tagged symbols. */
+  latestNews(): Promise<NewsItem[]>;
+  /** Per-symbol rollup: next/last results, 3-day news counts and sentiment. */
+  newsSummary(): Promise<NewsSummary[]>;
+  /** Events from today forward. */
+  upcomingEvents(days: number): Promise<CorporateEvent[]>;
 }
+
+const MIN_MATCH = 0.8;
+const isoDay = (offsetDays = 0) => new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
+const emptyNews: StockNews = { items: [], events: [] };
 
 const demoSource: DataSource = {
   indices: () => getJson<IndexQuote[]>("/demo/indices.json"),
   overview: () => getJson<OverviewRow[]>("/demo/overview.json"),
   stock: (symbol) => getJson<StockDetail>(`/demo/stocks/${encodeURIComponent(fileKey(symbol))}.json`),
+  async news(symbol) {
+    const doc = await getJson<{ items: NewsItem[]; events: CorporateEvent[] }>(`/demo/news/${encodeURIComponent(fileKey(symbol))}.json`)
+      .catch(() => emptyNews);
+    return {
+      items: doc.items.filter((i) => i.symbols?.some((m) => m.symbol === symbol && m.confidence >= MIN_MATCH)),
+      events: doc.events,
+    };
+  },
+  async latestNews() {
+    const items = await getJson<NewsItem[]>("/demo/news/latest.json").catch(() => []);
+    return items
+      .map((i) => ({ ...i, symbols: i.symbols?.filter((m) => m.confidence >= MIN_MATCH) }))
+      .filter((i) => i.symbols?.length);
+  },
+  newsSummary: () => getJson<NewsSummary[]>("/demo/news/summary.json").catch(() => []),
+  async upcomingEvents(days) {
+    const [rows, from, to] = [await getJson<OverviewRow[]>("/demo/overview.json"), isoDay(), isoDay(days)];
+    const docs = await Promise.all(rows.map((r) => demoSource.news(r.symbol).then((d) => d.events.map((e) => ({ ...e, symbol: r.symbol })))));
+    return docs.flat().filter((e) => e.date >= from && e.date <= to).sort((a, b) => a.date.localeCompare(b.date));
+  },
 };
 
 function liveSource(): DataSource {
@@ -74,6 +106,36 @@ function liveSource(): DataSource {
         fundamentals: fund.data ?? null,
         series,
       } as StockDetail;
+    },
+    async news(symbol) {
+      const since = isoDay(-400);
+      const [items, events] = await Promise.all([
+        db.from("news_feed").select("*").eq("symbol", symbol).gte("confidence", MIN_MATCH)
+          .order("published_at", { ascending: false }).limit(150),
+        db.from("corporate_events").select("type,date,session_date,detail").eq("symbol", symbol).gte("date", since).order("date"),
+      ]);
+      return { items: must(items) as NewsItem[], events: must(events) as CorporateEvent[] };
+    },
+    async latestNews() {
+      const rows = must(
+        await db.from("news_feed").select("*").gte("confidence", MIN_MATCH).order("published_at", { ascending: false }).limit(300),
+      ) as (NewsItem & { symbol: string; confidence: number })[];
+      const byId = new Map<string, NewsItem>();
+      for (const r of rows) {
+        const e = byId.get(r.id) ?? { ...r, symbols: [] };
+        e.symbols!.push({ symbol: r.symbol, confidence: r.confidence });
+        byId.set(r.id, e);
+      }
+      return [...byId.values()].slice(0, 150);
+    },
+    async newsSummary() {
+      return must(await db.from("news_summary").select("*")) as NewsSummary[];
+    },
+    async upcomingEvents(days) {
+      return must(
+        await db.from("corporate_events").select("symbol,type,date,session_date,detail")
+          .gte("date", isoDay()).lte("date", isoDay(days)).order("date"),
+      ) as CorporateEvent[];
     },
   };
 }

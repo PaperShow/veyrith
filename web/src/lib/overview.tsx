@@ -1,20 +1,22 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { data } from "./data";
-import type { IndexQuote, OverviewRow } from "./types";
+import type { IndexQuote, NewsSummary, OverviewRow } from "./types";
 import { useAsync, type AsyncState } from "./useAsync";
 
 interface MarketData {
   overview: AsyncState<OverviewRow[]>;
   indices: AsyncState<IndexQuote[]>;
+  newsSummary: AsyncState<Map<string, NewsSummary>>;
 }
 
 const Ctx = createContext<MarketData | null>(null);
 
-/** Loads the universe overview and index quotes once for the whole app. */
+/** Loads the universe overview, index quotes and news rollups once for the whole app. */
 export function MarketDataProvider({ children }: { children: ReactNode }) {
   const overview = useAsync(() => data.overview(), []);
   const indices = useAsync(() => data.indices(), []);
-  return <Ctx.Provider value={{ overview, indices }}>{children}</Ctx.Provider>;
+  const newsSummary = useAsync(() => data.newsSummary().then((rows) => new Map(rows.map((r) => [r.symbol, r]))), []);
+  return <Ctx.Provider value={{ overview, indices, newsSummary }}>{children}</Ctx.Provider>;
 }
 
 export function useMarketData(): MarketData {

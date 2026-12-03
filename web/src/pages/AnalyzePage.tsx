@@ -9,9 +9,10 @@ import {
 } from "../components/ui";
 import { data } from "../lib/data";
 import {
-  changeColor, fracPct, inrCompact, longDate, pct, price, ratio, rupees, signed, volume,
+  changeColor, fracPct, inrCompact, longDate, pct, price, ratio, rupees, shortDate, signed, volume,
 } from "../lib/format";
-import type { Fundamentals, Pattern, StockDetail } from "../lib/types";
+import { NewsList, dedupeSimilar } from "../components/NewsList";
+import type { CorporateEvent, Fundamentals, Pattern, StockDetail, StockNews } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
 import { isDemo } from "../lib/supabase";
 
@@ -26,6 +27,7 @@ export function AnalyzePage() {
   const { symbol = "RELIANCE" } = useParams();
   const sym = decodeURIComponent(symbol).toUpperCase();
   const stock = useAsync(() => data.stock(sym), [sym]);
+  const news = useAsync(() => data.news(sym).catch(() => ({ items: [], events: [] })), [sym]);
 
   return (
     <>
@@ -41,7 +43,7 @@ export function AnalyzePage() {
               <Skeleton className="h-[520px] rounded-2xl" />
             </>
           )}
-          {stock.data && <StockView key={sym} stock={stock.data} />}
+          {stock.data && <StockView key={sym} stock={stock.data} news={news.data} />}
         </div>
         <AnalystPanel symbol={sym} />
       </div>
@@ -49,15 +51,18 @@ export function AnalyzePage() {
   );
 }
 
-function StockView({ stock }: { stock: StockDetail }) {
+function StockView({ stock, news }: { stock: StockDetail; news: StockNews | null }) {
   const { instrument: inst, snapshot: snap, fundamentals: f, series } = stock;
   const st = snap.stats;
+  const today = new Date().toISOString().slice(0, 10);
+  const nextResults = news?.events.find((e) => e.type === "results" && e.date >= today) ?? null;
 
   const [mode, setMode] = useState<ChartMode>("Candles");
   const [range, setRange] = useState<Range>("6M");
   const [overlays, setOverlays] = useState<Set<Overlay>>(() => new Set<Overlay>(["sma20", "sma50"]));
   const [showRsi, setShowRsi] = useState(true);
   const [showLevels, setShowLevels] = useState(true);
+  const [showEvents, setShowEvents] = useState(true);
 
   const toggle = (o: Overlay) =>
     setOverlays((prev) => {
@@ -87,6 +92,7 @@ function StockView({ stock }: { stock: StockDetail }) {
                 <OutlinePill>{inst.exchange}</OutlinePill>
                 {inst.sector && <OutlinePill>{inst.sector}</OutlinePill>}
                 {isDemo && <Pill tone="warn">Local data</Pill>}
+                {nextResults && <Pill tone="ai">Results {shortDate(nextResults.date)}</Pill>}
               </div>
               <span className="text-[13px] text-muted">{inst.name}</span>
             </div>
@@ -140,6 +146,7 @@ function StockView({ stock }: { stock: StockDetail }) {
             <Chip active={overlays.has("bb")} onClick={() => toggle("bb")} swatch={OVERLAY_COLORS.bb}>Bollinger</Chip>
             <Chip active={showRsi} onClick={() => setShowRsi((v) => !v)}>RSI 14</Chip>
             <Chip active={showLevels} onClick={() => setShowLevels((v) => !v)}>S / R levels</Chip>
+            <Chip active={showEvents} onClick={() => setShowEvents((v) => !v)}>Events</Chip>
           </div>
           <Segmented label="Range" options={Object.keys(RANGES) as Range[]} value={range} onChange={setRange} />
         </div>
@@ -151,6 +158,7 @@ function StockView({ stock }: { stock: StockDetail }) {
           sessions={RANGES[range]}
           showRsi={showRsi}
           showLevels={showLevels}
+          events={showEvents ? news?.events : []}
         />
       </section>
 
@@ -194,7 +202,83 @@ function StockView({ stock }: { stock: StockDetail }) {
           )}
         </section>
       </div>
+
+      <NewsSection news={news} />
     </>
+  );
+}
+
+const NEWS_FILTERS = ["All", "Results", "Ratings", "Orders & deals", "Regulatory"] as const;
+type NewsFilter = (typeof NEWS_FILTERS)[number];
+const FILTER_CATS: Record<NewsFilter, string[] | null> = {
+  All: null, Results: ["results", "dividend"], Ratings: ["rating"], "Orders & deals": ["order", "deal", "fundraise"], Regulatory: ["regulatory", "pledge"],
+};
+
+function NewsSection({ news }: { news: StockNews | null }) {
+  const [filter, setFilter] = useState<NewsFilter>("All");
+  const [showAll, setShowAll] = useState(false);
+  const today = new Date().toISOString().slice(0, 10);
+  const items = dedupeSimilar((news?.items ?? []).filter((i) => !FILTER_CATS[filter] || FILTER_CATS[filter]!.includes(i.category)));
+  const shown = showAll ? items : items.slice(0, 10);
+  const events = news?.events ?? [];
+  const upcoming = events.filter((e) => e.date >= today).slice(0, 4);
+  const recent = events.filter((e) => e.date < today).slice(-6).reverse();
+  const mood = (news?.items ?? []).filter((i) => i.session_date >= new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10));
+  const pos = mood.filter((i) => i.sentiment_label === "positive").length;
+  const neg = mood.filter((i) => i.sentiment_label === "negative").length;
+
+  return (
+    <div className="grid grid-cols-1 gap-[18px] xl:grid-cols-[2fr_1fr]">
+      <section className="card flex min-w-0 flex-col gap-3 px-5 py-[18px]" aria-label="News">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <CardTitle>News</CardTitle>
+          <Segmented label="News category" options={NEWS_FILTERS} value={filter} onChange={(f) => { setFilter(f); setShowAll(false); }} />
+        </div>
+        {news && mood.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <span>Last 7 days: {mood.length} headlines</span>
+            <Pill tone="positive">{pos} positive</Pill>
+            <Pill tone="negative">{neg} negative</Pill>
+            <span title="FinBERT agrees with labelled Indian headlines about 73% of the time at the confidence shown">tone is a rough signal</span>
+          </div>
+        )}
+        {!news ? <Skeleton className="h-40" /> : <NewsList items={shown} empty="No headlines collected for this stock yet." />}
+        {items.length > 10 && (
+          <button type="button" onClick={() => setShowAll((v) => !v)} className="cursor-pointer self-start text-xs text-muted underline-offset-4 hover:text-fg hover:underline">
+            {showAll ? "Show fewer" : `Show all ${items.length}`}
+          </button>
+        )}
+        <span className="text-[11px] text-muted">Headlines from publisher feeds and news search, linked to source. Exchange filings arrive with broker integration (M5).</span>
+      </section>
+
+      <section className="card flex flex-col gap-3 px-5 py-[18px]" aria-label="Corporate events">
+        <CardTitle aside="R / D on chart">Events</CardTitle>
+        <EventList title="Upcoming" events={upcoming} empty="No dates announced yet." />
+        <EventList title="Recent" events={recent} empty="None in the last year." />
+      </section>
+    </div>
+  );
+}
+
+function EventList({ title, events, empty }: { title: string; events: CorporateEvent[]; empty: string }) {
+  return (
+    <div className="flex flex-col">
+      <Label className="pb-1.5">{title}</Label>
+      {events.length === 0 && <p className="border-t border-line-soft py-2 text-[13px] text-muted">{empty}</p>}
+      {events.map((e) => (
+        <div key={`${e.type}${e.date}`} className="flex items-center justify-between gap-3 border-t border-line-soft py-2 text-[13px]">
+          <span className="inline-flex items-center gap-2">
+            <span className={`grid size-5 place-items-center rounded-full text-[10px] font-bold ${e.type === "results" ? "bg-[#211E3A] text-[#C9C0FF]" : "bg-[#2A2416] text-amber"}`}>
+              {e.type === "results" ? "R" : "D"}
+            </span>
+            {e.type === "results" ? "Quarterly results" : `Ex-dividend${e.detail && e.detail !== "announced" ? ` · ${e.detail}` : ""}`}
+          </span>
+          <span className="num text-xs text-soft" title={e.session_date !== e.date ? `Market reacts ${longDate(e.session_date)}` : undefined}>
+            {longDate(e.date)}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 

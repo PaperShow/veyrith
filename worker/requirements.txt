@@ -3,3 +3,7 @@ numpy==2.0.2
 yfinance==1.2.0
 python-dotenv==1.2.1
 supabase==2.33.0
+lxml==5.3.0
+# M3 sentiment (FinBERT, runs on CPU; ~1 GB download on first install)
+torch==2.8.0
+transformers==4.57.6

@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "b95d7c4d-376a-5d56-be19-fdd8f53e7a1f",
+  "title": "Bajaj Finance Allots \u20b91,156 Crore Secured NCDs at 8.70% Coupon",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "c794f7bf-1d2d-5c2f-8ffb-13e35e302ddd",
+  "title": "Trade Spotlight: How should you trade Larsen and Toubro, Hindustan Aeronautics, Mankind Pharma, Sobha,...",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "88435166-d1d0-5a92-9303-ae64554c5e12",
+  "title": "NTPC ties up with South Africa's Eskom Holdings for energy cooperation",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "51c20138-ce56-52cd-a8de-b71177b85895",
+  "title": "Sea-to-scrap racket: How a traditonal fisherman looted ONGC of crores",
+  "label": "negative",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "95e915d9-ad43-5137-8e02-ad0375abf738",
+  "title": "Tata Steel sticks to \u20b98,000-10,000 crore earnings goal despite APL Apollo deal reset: TV Narendran",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "acf83afd-aa22-57ec-8ff2-a928c2c6d1c9",
+  "title": "Auto stocks fall up to 4%; nearly Rs 45,000 crore mcap wiped out \u2013 Why are Maruti Suzuki, M&M, TVS Motor & others falling?",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "97fb3ab7-a03f-5ee4-8f2d-85fc5b93a1f1",
+  "title": "News18 Rising Bharat Summit regional editions, in partnership with HDFC Bank, wrap up with North Edition",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "61853738-379e-5cbc-b287-f28e464fe0ee",
+  "title": "Tata Consumer secures \u20b9790-crore tax relief in appeal, wins major reprieve over FY22 assessment",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "eb99d647-0b6b-5633-a89a-6baa8c14c207",
+  "title": "APL Apollo Shares Rally 4% as Board Reviews Tata Steel Deal and Investor Concerns",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "db892a58-d843-5003-845c-f43c83d2b17f",
+  "title": "Shriram Finance turns picky on loans to new borrowers in drought-hit states to limit stress build-up",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "02a374bb-adbb-52fe-a226-9ef1eb7c3db2",
+  "title": "HDFC Bank to Max Healthcare: 10 Nifty 50 stocks that stole the show with up to 26% gains in November",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "c9406506-4f40-55a8-a3a5-8236f86468a6",
+  "title": "Gujarat woman and her two children lose possession of bungalow after husband defaults on SBI home loan, h",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "5932d80e-76be-5900-8333-5c03dd50299e",
+  "title": "1350 Strike Puts Draw 1,357 Contracts on Reliance Industries Ltd as Stock Holds Above Key Moving Averages",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "60b6b055-08ff-547f-a72d-7b3983bf1326",
+  "title": "NTPC receives green clearance for Gadarwara project",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "69244f83-d14e-5301-846d-f74855a615ad",
+  "title": "TCS Outlook for the Week (November 30, 2026 \u2013 December 04, 2026)",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "e0cdacb6-8e5a-58e5-aceb-367c00109def",
+  "title": "India car sales up 10.5% November 2026, Maruti Suzuki leads",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "a3049038-ba33-59ef-92d6-77c394371138",
+  "title": "NCLT Mumbai Condones Delayed Claim by HDFC Bank After Resolution Professional's Failure to Issue Mandatory Notice Under Regulation 6A",
+  "label": "positive",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "964ef84c-c6e3-5602-96b3-80b489d14f31",
+  "title": "Adani Enterprises: Billions Invested Across Five Sectors, but What Fuels Profits?",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "6df0ee20-c6f9-539a-b1ea-b492fa3dba6c",
+  "title": "Tata Steel cancels Rs 28,000 crore sales, trims APL stake",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "16983c7d-79ab-5e9b-a38a-19366b6fbf63",
+  "title": "Why is BSE stock rallying today? By Investing.com",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "4aa8a762-7b1d-5f21-b2ae-b5d01a050dd9",
+  "title": "Delhi HC bars Bajaj Finance firms from sharing facial data",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "cdb31c8f-2149-51ed-9601-5dafaaf05728",
+  "title": "ITC Hotels shares jump over 9% after $256 million block deal",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "9476e374-c009-51ae-9c4e-5c958ff49709",
+  "title": "Bajaj Auto Chakan wage negotiations",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "a02e6372-d8e6-59af-a5f5-8fed0919d526",
+  "title": "Max Healthcare announces its foray into Bengaluru and Kanpur",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "b00babc7-ba74-56cb-ae1f-4c9f7a41de71",
+  "title": "Adani Ports Reports 22% Rise in November Cargo Volume to 50 MMT; Shares Rise 0.82%",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "b33d5283-b6de-5d10-8574-4d84f8002bba",
+  "title": "UltraTech Cement falls Friday, underperforms competitors",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "9ec4d491-3401-555c-b657-8a1c0952c1b0",
+  "title": "NTPC Talcher Kaniha holds CSR stakeholders\u2019 meet to strengthen community engagement",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "521db607-f9a1-5b03-ada8-d4ea582f9452",
+  "title": "Tech Mahindra And Google Cloud Expand Strategic Partnership To Scale Agentic AI Across Global Enterprises",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "28c2ec47-a870-5258-a7ea-1c0f78eaedc2",
+  "title": "Zaggle Prepaid shares rally 13% on entering into five-year agreement with Infosys; key details",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "66997a57-493a-5a1a-93ad-4e67f8f39001",
+  "title": "Vishal Sawant elevated to AVP\u2013 HR at HDFC Bank",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "7170be46-8ede-57fa-a0bf-ea1d191b9673",
+  "title": "Kotak Mahindra Bank accepts resignation of group general counsel",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "975f3e7d-e914-54da-a5fc-86e38baa3a67",
+  "title": "Hindalco expects global aluminium deficit to widen to 0.8Mt in calendar year 2026 amid supply disruptions",
+  "label": "positive",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "3a1eec59-fc0c-55f3-8bd0-88cdf7688eed",
+  "title": "IndiGo Shares Slide 3% as Crude Oil Tops $95",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "e3c6dd25-8057-54f8-abc8-a13e83a63198",
+  "title": "Crude Oil Price Crosses $95 per Barrel as HPCL, BPCL, Indian Oil and IndiGo Shares Come Under Pressure",
+  "label": "negative",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "4af6bf91-96f9-51a3-8bba-0558a20b9beb",
+  "title": "Alleged Affair With Subordinate At IATA? Why IndiGo CEO Willie Walsh Is Facing A Probe",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "70038c02-8160-51e6-8a05-c0cf239b8d73",
+  "title": "ONGC Apprentice Recruitment 2026: Apply Online Last Date for 3047 Posts, Check Direct Link Here",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "cacfa55f-955d-54ff-9d27-adda5bd4a16a",
+  "title": "Tata Steel withdraws Rs 28,000 crore APL Apollo deal after stakeholder concerns",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "6862f879-336e-537e-9cc6-bfadf8f75230",
+  "title": "Bank Strike Today: Nationwide strike over IDBI sale; Are SBI, Axis Bank and HDFC Bank also closed?",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "e1cd5499-c4d9-533a-967d-9d8f42188747",
+  "title": "IndiGo landing incident, poor visibility hit Srinagar Airport, 40 flights cancelled",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "8d2ed6bc-5eaa-5afb-a347-ef68c8c9149f",
+  "title": "Bajaj Auto Wage Talks Stall As Chakan Workers Protest",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "c2b58b4b-c8dc-5bf6-8546-32fd133d38b9",
+  "title": "Shriram Finance Postal Ballot Resolution Passes With Requisite Majority",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "37aa6f4c-51b5-50ac-8722-064a1ec6878a",
+  "title": "POWERGRID commissions fibre optic communication system project",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "25897c76-bd63-5a38-8a43-f8abcbfac369",
+  "title": "ITC Hotels Loses Major Shareholder as BAT Sells Remaining Stake",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "72ae4d93-0fee-516d-84bb-b1065c0ce2f1",
+  "title": "BAT exits ITC Hotels, raising \u20b96,187 crore to cut debt",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "3ca63432-3a51-59f5-b836-4d74ef1bfd99",
+  "title": "Max Healthcare Approves \u20b9402 Crore Kanpur Land Acquisition",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "a53d1248-791b-567e-a4fa-fa1d7e921ddb",
+  "title": "Zydus at 26.3x earnings, Cipla at 37.4x. Can a Rs 2,090 cr Swiss deal narrow the gap?",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "b2c45e51-a43e-501c-a8aa-969add6097b3",
+  "title": "Accumulate Tata Steel; target of Rs 186: Prabhudas Lilladher",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "e026ef00-bb14-53f2-beb6-5501042a3820",
+  "title": "Sun Pharma innovative medicines reach 21.6% of FY26 sales",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "370f539f-112c-5215-b8b0-ff7a30965c2e",
+  "title": "Sensex opens 400 points lower, Nifty below 26,000; Infosys down 2%",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "8dcdfeb4-0f93-5ad5-a1f5-615320e5937d",
+  "title": "Eternal, Adani Ports, ICICI Bank lead Nifty pack with up to 33% gains. Will 2027 be bigger and better for",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "e8ade245-9e84-5917-8509-23f8228cb6a0",
+  "title": "Broker\u2019s Call: InterGlobe Aviation (Sell)",
+  "label": "negative",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "a392f984-3c14-554b-a9f8-be195c88230f",
+  "title": "IndiGo receives DGCA orders for maintenance lapses, \u20b93.75 lakh penalty",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "2ac6c248-706d-58be-98fa-0a2caa0474e8",
+  "title": "Max Healthcare approves \u20b9762 crore expansion in Kanpur and Bengaluru",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "42c1ef2b-9380-5548-9541-617991bf70a6",
+  "title": "Maruti Suzuki S-Presso vs Tata Aeris: Price, Specs & Verdict",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "a31737f5-3a11-58e0-bbcd-220fcab86d70",
+  "title": "Bajaj Auto Updates Dominar 400 With TFT Console, Google Maps Mirroring",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "2381a32d-4d73-523c-99df-c81af9a36f8f",
+  "title": "Asgard Alcobev promoter Ronak Jain pledges 25 lakh shares to Kotak Bank",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "d215b6aa-140b-5672-9581-df4c9f94420a",
+  "title": "Organon stock faces conditional note redemptions after Sun Pharma merger",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "d5fd55a2-e51b-5a6b-a826-4077fa022583",
+  "title": "Shriram Finance Ltd Technical Momentum Shifts to Bearish Amid Market Pressure",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "06a27269-c4da-51b6-be81-589b0a23dc1a",
+  "title": "NTPC signs technical agreement with South Africa\u2019s ESKOM",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "08161ab1-8333-5572-83b0-dbd10393e7ed",
+  "title": "Bajaj Finance Appoints Mathan Babu Kasilingam as Group Chief Resilience and Information Security Officer",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "7a1bf643-d946-5ff5-841e-9b3a68c6210f",
+  "title": "Maruti Suzuki sales rise 3% in November, SUVs drive growth",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "481e8d1c-77b2-5e8f-b815-c5eeb32a5888",
+  "title": "Nestle India receives EPFO order of \u20b936.36 lakh for PF violations",
+  "label": "negative",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "a9884843-dfa8-5cb5-ae76-046205160773",
+  "title": "Tata Consumer Products receives income-tax appeal decision allowing major claims worth Rs 790.10 crore",
+  "label": "positive",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "fcc40037-68da-5f46-9254-481205a8986c",
+  "title": "Broad-Based Technical Strength Lifts Kotak Mahindra Bank Ltd to 52-Week High of Rs 521.7",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "47bffeee-a90d-579d-bd49-1d6d76e29eaf",
+  "title": "ONGC Disputes NSE ESG Rating Score of 60, Calls It Very Low",
+  "label": "negative",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "5ae441be-81b0-5b7a-844f-6e8c39742bd3",
+  "title": "Hindustan Unilever falls Wednesday, outperforms competitors",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "cd05a66d-1a30-57cf-853d-5a0898a2df3c",
+  "title": "Maruti Suzuki overtakes Mahindra to become largest SUV player in November",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "dbf17b3d-ea4c-53d7-9913-5abc1a0e06ae",
+  "title": "Karnataka HC directs SBI to pay borrower Rs 5k per day for losing title deed",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "d5c1cb40-96e6-5db9-9d03-0a1f7d922374",
+  "title": "KSEB yet to receive NTPC assurance on 270 MW power supply for December",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "67099339-a5a0-508f-a92d-860e258d28f9",
+  "title": "ABS Marine Wins \u20b9120.14 Cr ONGC Charter for Emerald",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "6a059f39-c3e2-534b-a081-a6ee5b4cefb9",
+  "title": "ONGC fined \u20b912.43 lakh by BSE and NSE for governance lapses",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "cacd2f79-c682-5cbc-a393-7faf8bb4c630",
+  "title": "Adani Ports shares rise as November cargo volumes surge",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "002003c0-d7e9-58d1-8276-4e0ac0725404",
+  "title": "Exclusive Interview with Mr. Anirban Roy Chowdhury, Associate Vice President, Sun Pharma",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "e6836af3-9f67-5a4a-9ad1-21f338576f93",
+  "title": "HDFC Bank Says Srinivasan Vaidyanathan Ceases To Be CFO Effective November 30, 2026",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "028a98f5-304b-58aa-afc7-32f383c253d6",
+  "title": "Rs 420 Calls on Bharat Electronics Ltd See Heavy Activity \u2014 What the Strike Price Tells You",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "84f82547-c89e-5eb9-9981-8d8b36da9fe9",
+  "title": "Asian Paints CEO Amit Syngle\u2019s Dramatic Hoverboard Entry At Mumbai Event Goes Viral; Internet Asks 'Ye Kya",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "1b584f14-356f-59c0-9885-48a5a351fd3a",
+  "title": "Jindal Drilling shares surge 17% after ONGC awards 2 rig contracts; experts see further upside | Key levels to watch",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "4582cf88-10b8-5e88-833f-60987df5245a",
+  "title": "Tech Mahindra shares in focus as firm to trade ex-bonus from today. What should shareholders know?",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "c8cebce1-f5b9-5b1c-9e92-661e3cbe0fd6",
+  "title": "Tata Steel Says SEBI Has No Objections to Revised APL Apollo Deal After Reviewing Transaction",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "8d50b3a8-1dce-569a-8598-03a0017cd971",
+  "title": "Maruti Suzuki sales rise 2.8 per cent to 2.35 lakh units in November",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "27324ec4-a7b9-5ea2-8afd-0887e9bf723a",
+  "title": "Max Healthcare stock: Asset development director resigns",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "2bf700c5-999a-520a-9bc3-eb29fea425cc",
+  "title": "Cipla stock gets U.S. FDA approval for generic Flovent HFA",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "b8a37daa-a320-583e-b020-91a1d13de381",
+  "title": "NTPC REL Seeks Land Aggregation Bids for 600 MW Solar Project",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "46f6545b-7c7c-5aa8-b0ee-8d0c24e78cf8",
+  "title": "Kakinada: Woman Dumps Soil at HDFC Bank Entrance Over Missing Rs 35 Lakh",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "2bd833e4-e483-564b-a35c-7c52e8894213",
+  "title": "Bajaj Finance - HDFC Bank, SBI, 8 other stocks JPMorgan is bullish on as markets gear up to enter 2027. See full list",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "bd7f2c2f-a209-5c55-b3f9-a0c446f69437",
+  "title": "Shareholder pressure forces Tata Steel to redraw APL Apollo deal",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "36ff0fa2-9199-5182-96a5-5c9bf75226a2",
+  "title": "Max Healthcare wins 90-year Kanpur lease for 650 beds",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "3094cd00-9c9d-5991-931b-74f781d4e71e",
+  "title": "Tech Mahindra shares: Why stock is showing 50% fall on some trading apps",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "c440a2b7-1a73-5735-a768-6bf703455765",
+  "title": "Rats Spotted At Cafe Inside Max Healthcare In Delhi, Hospital Apologises As FSSAI Reacts | Video",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "768b0fe2-2a60-5c88-8c7b-85edfa4c2295",
+  "title": "Rs 1,350 Calls on Reliance Industries Ltd See Heavy Activity \u2014 What the Strike Price Tells You",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "07437c50-1b13-578e-8eb4-7f9f307bafd4",
+  "title": "HINDALCO Outlook for the Week (November 30, 2026 \u2013 December 04, 2026)",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "6c9e0aaf-2673-51f9-83b0-63e507e95146",
+  "title": "State Bank of India to host institutional investor meet on Dec 7",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "3d1f67cd-e918-5e0e-94d9-190ae9f3298a",
+  "title": "Larsen & Toubro bags Bengaluru airport's Terminal 2 expansion order",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "4d3c8676-aeb3-5373-8836-76b06915043a",
+  "title": "Tech Mahindra TECHM: Irish Subsidiary Merger Explained",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "2a817747-e942-59db-acd5-805ee90eb851",
+  "title": "\u200bInfosys Secures 2,088 New H-1B Approvals in US Amid Texas Policy Review",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "7edafe2c-7ab5-5527-aea1-35391fd7b424",
+  "title": "4,947 Call Contracts at Rs 1,400 Strike on Reliance Industries Ltd Signal Near-Term Directional Interest",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "060669fd-66b9-53c1-ba5b-af2c9b1e2c5a",
+  "title": "REG - Tata Steel Limited - Board Meeting and update on Open Offer",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "a63047c0-75da-546b-a549-bcc62019923b",
+  "title": "NTPC (NSE: NTPC): New Thermal Capacity Plans and Project Development",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "08dd91e1-cf74-501e-9443-e98a64dfbfda",
+  "title": "NTPC Talcher Kaniha Organises CSR Stakeholders\u2019 Meet 2026 |",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "84412fa9-daeb-5f7b-8367-1bf9e4dc7a19",
+  "title": "Maruti Suzuki Sales Nov 2026 - Domestic Grows, Exports Decline",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "3ab49808-edab-5652-b53c-a1594809b56f",
+  "title": "Grasim Industries buys additional stake in Aditya Birla Capital for Rs 799 crore",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "2df02043-4403-58b8-a15f-b8c704f104a5",
+  "title": "BAT eyes exit from ITC Hotels; launches around $247 million block deal",
+  "label": "negative",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "3b2a7359-7f6a-57bb-a68a-6e6ef1e57f61",
+  "title": "If You Invested $100 In ICICI Bank Stock 15 Years Ago, You Would Have This Much Today",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "370a4841-e071-570e-b2c0-81695c532363",
+  "title": "Adani Enterprises: CLSA says the airport holdco alone is 51% of the value",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "eb61c529-d6c5-5d2d-b563-de60f32e300a",
+  "title": "Apollo Hospitals and Greater Chennai Police Partner to Build a Citywide Network of Trained First Responders",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "fe2f2b5e-0684-5a6d-a435-d564b4a5eec2",
+  "title": "Coal India raises coal supplies to power sector by 12% in November",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "fd2501c7-cadb-5aa7-a6cf-f2cbc69866f5",
+  "title": "Tech Mahindra Shares Fall Nearly 50% in a Day? Here's Why the Drop Is Linked to Its 1:1 Bonus Issue",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "60a9f8ba-1075-5b0d-88bc-303f188a9a79",
+  "title": "Tata Consumer Products Ltd Technical Momentum Shifts Amid Mixed Indicators",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "0cf86e13-d8e5-506f-ad31-08ff59065275",
+  "title": "MAX Healthcare targets 14,094 beds by FY32 with Rs 12,682 crore outlay",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "c12586bd-90d6-55d6-b5e0-2d65890cc0d6",
+  "title": "SEAMEC Awards USD 3.96 Million Letter Of Award To Adsun Offshore For ONGC Project",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "cbede977-c081-53fc-b539-1584dfc55dae",
+  "title": "Ntpc Limited Announces Retirement of Bidya Nand Jha as Executive Director (Senior Management), Effective November 30, 2026",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "986d1d79-2f87-59a2-a785-f11a318beacc",
+  "title": "IndiGo CEO Willie Walsh faces workplace affair probe: 'He bought \u00a31.5m Scottish island with female subordinate' \u200b",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "f833cb01-ad2c-5552-a20b-8dd2c92e6e56",
+  "title": "Tobacco Manufacturers India exits ITC Hotels; Citigroup sells Rs 799 crore Aditya Birla Capital shares to...",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "4b8a24f3-1010-5cb0-9243-a3ba02a1f3e4",
+  "title": "Hindustan Unilever advances Tuesday, outperforms market",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "3ae4a9bb-eeaa-5c7e-b022-a1b6176a7c9b",
+  "title": "NTPC signs technical services agreement with Eskom in South Africa",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "9275af52-cb12-558b-9574-30dbc63d31eb",
+  "title": "Max Healthcare plans Rs 12,682 cr expansion, targets 14,094 beds by FY32",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "b08c6e08-27ab-5dc4-b37f-aa9e699bb683",
+  "title": "Jindal Drilling shares jump 16% as company wins two ONGC rig conracts",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "e5cecffd-f5af-5bd2-82b2-6e36cea47618",
+  "title": "POST-MAURYAN EMPIRE | ANCIENT INDIAN HISTORY | LECTURE 7 | SSC, NTPC, BPSC & ALL EXAMS | INDOLOGUS",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "7edd187c-85af-5767-978c-8fa422031318",
+  "title": "Maruti Suzuki sold 1.92 lakh vehicles in India in November, up 10%; exports fell 23%",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "a21fb407-bd39-5d2f-be45-0db62d1c85e3",
+  "title": "Meghalaya government directs SBI to refund Rs 342 crore in teachers' Provident Fund",
+  "label": "negative",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "eb483e1c-8b54-5eba-80e2-4d8bd32c94f1",
+  "title": "Tech Mahindra is giving Google Gemini to 50,000 employees, will deploy agentic AI internally",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "6b978d5f-2e6d-5832-8be0-d07382def9fb",
+  "title": "Apollo Hospitals Brings Next-Generation Lysin Science to India's Fight Against AMR - Collaborates with Precisio Biotix",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "67de0760-0753-51b9-9a3e-44289ddc8cfd",
+  "title": "CCI Approves ITC Infotech's Acquisition of Happiest Minds",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "513b1702-e45b-5d30-b7d9-f18f5a9c0383",
+  "title": "Nifty IT drops over 1% as Tech Mahindra, Persistent, Infosys decline amid AI rally",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "b29c2c85-19d7-5ae0-94fb-bf0ccaba9df0",
+  "title": "Max Healthcare Institute Limited says beds could top 14,000 by FY32",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "c7f7418d-1f76-5d61-b041-7ec07fd4400a",
+  "title": "Cyberattacks in India in 2026: Tata Electronics, SBI, Bajaj Auto, SEBI and others face cybersecurity threats",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "1b6395a2-4c61-5c30-b42e-350eb231e52a",
+  "title": "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23%",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "ddf09bac-6232-5a7d-90a3-985dfb1cc298",
+  "title": "UltraTech, Shree Cement, Dalmia Bharat: CLSA Sees Earnings Turning. Is The Cement Rally Getting Ahead Of Itself?",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "42cf2bcf-810b-5301-9c4a-537043aa9a88",
+  "title": "Jindal Drilling Wins Two ONGC Rig Contracts Worth Rs. 11.4 bn",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "4a19df96-584e-5e2b-947b-f7cc7ced5c00",
+  "title": "FMCG Stocks Dabur, HUL, ITC, Britannia have had a good week - Here's why they are in the news",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "d10c74c2-6548-5d08-a751-ad9b476d3120",
+  "title": "Max Healthcare Plans 925-Bed Hospital Expansion in Bengaluru and Kanpur",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "da7d8525-a019-520e-92d5-1a203af0db19",
+  "title": "Dr. Reddy's resumes semaglutide supply in India and Canada",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "46da9911-a032-5520-ae0d-6aeb2e9f9ed8",
+  "title": "Credit card rule changes in December: SBI, ICICI, Axis, HDFC and RBL revise fees, rewards and complimentary benefits",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "7e85a6c8-0e34-5906-8ca2-871fda181efb",
+  "title": "APL Apollo rises as Tata Steel revamps deal, easing investor concerns",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "0f23311c-472f-571a-b374-bf2e084ca912",
+  "title": "Matt Orton picks DLF, IndiGo, ICICI Bank as he sees gradual gains for Indian markets",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "37de09c9-2ffb-5a73-bbc1-c4b0d65b1437",
+  "title": "Leh to Jammu Flights: IndiGo and Air India Winter Nonstops",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "f2557f8c-5218-5b4f-a2a6-0b78ce362d8c",
+  "title": "Bajaj Auto reports mixed sales performance for November 2026",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "70800764-47c6-5a15-b1ee-57d1c89c4a95",
+  "title": "Grasim Industries acquires 0.71% additional stake in Aditya Birla Capital in Rs 799 crore-block deal",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "ba3f845c-7ec8-5b56-8928-45cd6923079f",
+  "title": "Larsen & Toubro shares: Elara Capital raises its target on a Rs 2.8 trillion energy order book",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "ed3cbe72-1d02-5cd2-ad31-fa966e70d745",
+  "title": "Coal India arm Mahanadi Coalfields makes muted market debut; shares fall 2%",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "73fec3d1-f847-5334-8676-ae9c31668359",
+  "title": "Adani Ports shares gain 2.5% as November cargo volumes rise 22% YoY",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "b93cb628-42d6-58e4-8bd9-517a9b73ce68",
+  "title": "Bajaj Auto adds Google Maps mirroring to Dominar 400",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "0177c4d7-de50-5d81-97db-e27afbf0fb34",
+  "title": "Adani Enterprises, Adani Total Gas gain up to 3% as Gautam Adani outlines plans for major nuclear...",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "d95fe9cf-dfbc-57ea-8c14-9c5650e7e1b0",
+  "title": "Max Healthcare Announces 925-Bed Hospital Expansion in Bengaluru and Kanpur; Shares Fall 1.89%",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "de82371e-7e46-59e4-b546-5ee425f02a6f",
+  "title": "Sun Pharma FY26 revenue up 12% to \u20b9582,201 mn; EBITDA margin hits 30.3%",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "2f19d982-784c-595f-8bbf-f6945a6b8eb1",
+  "title": "Reliance Industries RTA Address Change: KFin Moves Office",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "d2ff608d-ecb1-5f7b-b06c-3138d9a5c9a3",
+  "title": "Bajaj Auto November Sales Remain Flat As Domestic Demand Declines",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "699643bb-4e84-5d56-8bab-e7fa2d5f1f4d",
+  "title": "Tata Steel scraps \u20b928,000-crore business transfer, scales back APL Apollo deal",
+  "label": "neutral",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "b43409c1-5c50-5898-a806-bc4ce1ee2285",
+  "title": "Grasim Industries - ICICI Bank among 4 stocks showing White Marubozu Pattern",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "3c02fc02-aa3e-5690-adcc-af12029fb36a",
+  "title": "HDFC Life shareholders approve GIFT City IFSC office with 99.99% support",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "c9976f6e-b674-5fea-a232-593c3d25bd19",
+  "title": "Bajaj Finance stock appoints Kasilingam as resilience and security chief",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "edb719cb-7690-589a-9bfc-f832f0d349d0",
+  "title": "Tata Steel recasts deal with APL Apollo",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "666c5f74-7139-5384-b81f-2fdc4690cb69",
+  "title": "Asian Paints\u2019 Q2 gross margin falls to 40.3% on inflation",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "c38edc26-506a-5d20-bbc3-9fc98bf62105",
+  "title": "ICICI Bank falls Tuesday, underperforms market",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "2ad44a5e-d80c-5d06-8a2b-93cc72c7e328",
+  "title": "Tech Mahindra to Deploy Gemini Enterprise to 50,000 Employees",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "bd4f5927-6e63-532c-9ed4-6151836436da",
+  "title": "IDFC First Bank fundraising, TV Narendran on Tata Steel-APL Apollo deal and power IPOs-- Editor\u2019s Picks from Moneycontrol",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "ccc82b0b-9cdb-512a-bb5b-0127e0386de7",
+  "title": "IndiGo flight, runway lights damaged after aircraft lands short of designated point at Srinagar airport",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "783fcdf7-d00c-50c9-a049-29e6ac6ab339",
+  "title": "Coal India\u2019s Power-Sector Supplies Rise 12 Per Cent in November",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "7ee4bf21-90e0-55f9-ba1e-18bdc7d3c3dc",
+  "title": "Adani Enterprises Appoints Mr. Sandeep Singhi as New Independent Director Effective November 30, 2026",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "a5ebd192-ba6a-586c-a9bb-fe30bd2fd5de",
+  "title": "Infosys Becomes the World\u2019s First Organisation to Achieve CMMI AI Maturity (AIM) Level 5",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "45f438bf-a65c-56a7-91dd-c02eb2904564",
+  "title": "Tech Mahindra bonus, Altius dividend top corporate actions",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "08df94dc-35c5-5a41-a868-c31c114d0a59",
+  "title": "Sun Pharma vs Divi's Share: Which Is Better? Q2 FY27 Check",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "441e3906-dea8-5eb7-9c93-27d3e553e5df",
+  "title": "Karnataka High Court directs SBI to pay \u20b953 lakh compensation for losing borrower\u2019s original property documents",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "eb5ef1b0-2ec9-5eeb-9174-34a0254dd5be",
+  "title": "NTPC receives two bids for boilers, five for turbines",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "b26a621a-2cc7-5917-adcc-7362d085a570",
+  "title": "UltraTech to Dalmia Bharat: CLSA sees upto 35% upside in 3 cement stocks after price hikes",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "3a4b6c31-2261-5abe-9ef6-c92fbb13afa8",
+  "title": "Bharti Airtel Downgraded to Hold Amid Mixed Technical and Valuation Signals",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "5c77905c-de97-5dc1-888c-39b6479cfec6",
+  "title": "HDFC Bank, Bank of India: NIFTY Bank, PSU Bank decline ahead of RBI policy; what Bernstein said on banking stocks",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "30e5956c-464d-54a9-b3a6-b908594fefae",
+  "title": "NTPC\u2019s Sipat plant under scanner over alleged Rs 500 crore annual ash transportation scam",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "061504a1-daf3-5e2c-bf13-27bea163023f",
+  "title": "TCS plans three analyst meetings across Mumbai and Chennai for December",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "eb2dc449-fe94-5fe9-bca3-fb4b9f00249e",
+  "title": "BEL, Dixon, ABB India, CG Power, GE Vernova, Amber shares: MOFSL's top CG sector picks",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "237b662a-0ab8-5e8e-be51-70e20650d7ff",
+  "title": "Tata Consumer Products gets partial relief in Rs 790 crore tax dispute case",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "5f523019-5db7-5128-b923-5a7f10f929ac",
+  "title": "Nestle India receives \u20b936.36 lakh EPFO demand, including \u20b920 lakh penalty",
+  "label": "negative",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "c74b72b3-05ae-5b98-8087-f6c402b9c60b",
+  "title": "BAT Sells Remaining Stake in India\u2019s ITC Hotels",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "b9fa52c8-25a7-5bf0-b92e-69292dbd6280",
+  "title": "Bajaj Auto\u2019s Electric Three-Wheeler WEGO Sets Two Range and Endurance Records",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "a97ee3d4-e239-53a1-ad5c-a25160f9a240",
+  "title": "Mahindra & Mahindra November 2026 Sales: Auto, Tractors, Trucks and Buses",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "e4c8bec8-0a90-565d-86a1-63439febdff2",
+  "title": "Coal India, Seci weigh joint bid for BluPine Energy",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "f728a2ca-f208-55e1-bde6-ed47439f18eb",
+  "title": "Bharti Airtel Plans Rs 1,200 Cr Investment In Three Data Centres In Assam",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "474cbeb6-6c83-54f5-9d3f-c55afefd57b4",
+  "title": "Tata Consultancy Services rises Tuesday, underperforms competitors",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "9862668e-c77c-5e0b-84a3-8c1c8344adb9",
+  "title": "Infosys Becomes the World\u2019s First Organization to Achieve CMMI AI Maturity (AIM) Level 5",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "a5703d24-ea35-5288-a3ac-c4b7406c6858",
+  "title": "Britannia, Nestle, ITC: FMCG stocks decline as SC orders separate warning labels for high sugar, salt, fat",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "d96b44bb-48f7-52ce-90e5-489722b2618b",
+  "title": "L&T bags major order for Bengaluru airport's Terminal 2 expansion",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "7bf58bd7-74a9-5940-b09f-5a5d69a8a8d9",
+  "title": "Cholamandalam Finance vs Jio Financial Share: Which Is Better to Track?",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "2b7493b1-c753-5a6f-aa3f-e4dc79e52c0a",
+  "title": "Coal India's output rises 5%, supplies to power sector jump 12% in November",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "fa8508ad-a005-52e0-99d3-e762f9dd2349",
+  "title": "ABS Marine Services Bags Rs 120-Crore ONGC Order",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "86998591-8e5f-536d-985a-3e088e62df66",
+  "title": "Grasim Industries shares fall 2% after buying 1.94 crore Aditya Birla Capital shares via block deal",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "cf3d1f1a-ac00-573d-9276-3810a75a2e8c",
+  "title": "Bajaj Finance spreads cyber fraud awareness in rural Odisha",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "317af3b9-be9c-5cb7-a477-33052a8172b3",
+  "title": "Jio Financial Business Growth, Profit and Chart Recovery",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "698fc112-0244-5b7a-939c-305a6bc8d19f",
+  "title": "Axis Bank shares: HSBC, Bernstein, IIFL see target prices go up to \u20b91,790 after analyst day",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "7946ce06-2e65-5f81-81c6-e0e54e34d1c3",
+  "title": "Axis Bank targets 1,200 deep-tech startups in three years",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "74420f3f-af5b-5434-a75f-dec4642576a8",
+  "title": "IndiGo flight diverted to Lucknow after minimum fuel alert, to leave for Varanasi at 9am",
+  "label": "negative",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "23e6cd98-8db4-5e56-9a36-25667d4ee0ac",
+  "title": "TV Srinivas Shenoy to succeed Sarvesh Kumar as Tata Steel corporate communication chief",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "e550662c-2db7-58f6-a9d9-c4e754b260c7",
+  "title": "IndiGo shares are down nearly 4% and rising crude oil prices is not the only reason behind it",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "5fedf77d-2a52-52bc-8992-235bee2a8950",
+  "title": "MUFG seeks 16 banks for \u20ac2.8bn Adani Ports EVOS B.V.",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "770eddcb-56f3-57dc-816f-5a20043d25e7",
+  "title": "ONGC moves toward an AI-driven digital era with CIPL",
+  "label": "neutral",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "ffb601b6-ddd6-5cc0-a2b0-b6c2945c546e",
+  "title": "NTPC Green announces 3.3 GWh BESS auction results",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "b3fbbd34-58ed-5fa4-8769-091799395a25",
+  "title": "Infosys records 2,088 US H-1B approvals as Texas governor-elect Gina Hinojosa plans policy shift, says report",
+  "label": "positive",
+  "finbert": "positive",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "f5c0905e-ea68-55c0-9907-026723a5a7be",
+  "title": "Why are Sensex, Nifty 50 falling today? 3 key triggers behind D-Street sell-off |Titan, TCS among top laggards",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ },
+ {
+  "id": "ddbb6a8c-4b95-50df-ad04-f7fa7bfec6e9",
+  "title": "Infosys Consulting & Stanley 1913: Supply Chain Capabilities",
+  "label": "neutral",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "neutral"
+ },
+ {
+  "id": "68be6db9-82ec-5f89-832c-63ba5c0c1c6f",
+  "title": "Max Healthcare To Invest Rs 762 Cr In Bengaluru And Kanpur Expansion",
+  "label": "positive",
+  "finbert": "neutral",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "positive"
+ },
+ {
+  "id": "45194c45-baa0-59f0-8349-1bd326a34bb5",
+  "title": "Infosys (NYSE:INFY) Shares Gap Down - Should You Sell?",
+  "label": "negative",
+  "finbert": "negative",
+  "labelled_by": "Claude (spot-check me)",
+  "haiku": "negative"
+ }
+]
