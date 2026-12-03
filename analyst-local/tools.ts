@@ -1,0 +1,153 @@
+// Local versions of the Analyst's read-only tools. Same names and behaviour as
+// supabase/functions/analyst/tools.ts, but reading the JSON the worker writes to web/public/demo.
+
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { tool } from "@anthropic-ai/claude-agent-sdk";
+import { z } from "zod";
+
+const DEMO_DIR = join(import.meta.dirname, "..", "web", "public", "demo");
+const SYMBOL_RE = /^[A-Z0-9&-]{1,20}$/;
+const TRENDS = ["Uptrend", "Downtrend", "Mixed"] as const;
+const MOMENTUM = ["Overbought", "Firm", "Neutral", "Weak", "Oversold"] as const;
+const SORTABLE = ["change_pct", "market_cap", "pe", "roe", "ret_1m", "ret_3m", "ret_1y", "rsi14", "dist_sma200_pct"] as const;
+
+type Row = Record<string, any>;
+
+async function readJson(file: string): Promise<any> {
+  try {
+    return JSON.parse(await readFile(join(DEMO_DIR, file), "utf8"));
+  } catch {
+    throw new Error(`Missing ${file}. Run the worker first: python -m veyrith_worker.ingest --target demo`);
+  }
+}
+
+function sym(v: string): string {
+  const s = v.trim().toUpperCase();
+  if (!SYMBOL_RE.test(s)) throw new Error(`Invalid symbol: ${v}`);
+  return s;
+}
+
+async function overview(): Promise<Row[]> {
+  return readJson("overview.json");
+}
+
+async function stockDoc(symbol: string): Promise<Row> {
+  const rows = await overview();
+  if (!rows.some((r) => r.symbol === symbol)) throw new Error(`${symbol} is not in the covered universe (currently Nifty 50).`);
+  return readJson(join("stocks", `${symbol.replace(/&/g, "_")}.json`));
+}
+
+function compactRow(r: Row) {
+  const st = r.stats ?? {};
+  return {
+    symbol: r.symbol, name: r.name, sector: r.sector, as_of: r.as_of,
+    close: r.last_close, change_pct: r.change_pct,
+    trend: r.trend, momentum: r.momentum, volatility: r.volatility, volume: r.volume_state,
+    support: r.support, resistance: r.resistance,
+    rsi14: st.rsi14, ret_1m: st.ret_1m, ret_3m: st.ret_3m, ret_1y: st.ret_1y,
+    dist_sma200_pct: st.dist_sma200_pct,
+    market_cap: r.market_cap, pe: r.pe, roe: r.roe,
+    patterns: (r.patterns ?? []).map((p: { key: string }) => p.key),
+  };
+}
+
+const ok = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
+const fail = (e: unknown) => ({ content: [{ type: "text" as const, text: String((e as Error).message ?? e) }], isError: true });
+
+const r2 = (x: number | null | undefined) => (x == null ? null : Math.round(x * 100) / 100);
+
+export const TOOL_NAMES = ["get_stock_snapshot", "get_price_history", "screen_stocks", "compare_stocks"];
+
+export const localTools = [
+  tool(
+    "get_stock_snapshot",
+    "Latest computed read for one NSE stock: last close and change, trend/momentum/volatility/volume states with details, support and resistance, detected patterns, returns (1W–1Y), moving averages, RSI, ATR%, 52-week range, and fundamentals (market cap in INR, P/E, P/B, ROE, debt/equity, growth, dividend yield, beta). Ratios like ROE and growth are fractions (0.12 = 12%). Use this first for any question about a specific stock.",
+    { symbol: z.string().describe("NSE symbol, e.g. RELIANCE, HDFCBANK, M&M") },
+    async ({ symbol }) => {
+      try {
+        const doc = await stockDoc(sym(symbol));
+        return ok({ ...doc.instrument, ...doc.snapshot, ...(doc.fundamentals ?? {}) });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+  tool(
+    "get_price_history",
+    "Daily OHLCV with indicators (SMA 20/50/200, RSI 14, MACD + signal, ATR 14, Bollinger bands, 20-day average volume) for one stock, most recent last. Returns columns + rows to keep it compact. Use for questions about how price behaved over a period, swing points, or reactions to levels.",
+    {
+      symbol: z.string().describe("NSE symbol"),
+      days: z.number().int().optional().describe("Number of most recent sessions, 5–250. Default 60."),
+    },
+    async ({ symbol, days }) => {
+      try {
+        const s = sym(symbol);
+        const n = Math.min(250, Math.max(5, Math.round(days ?? 60)));
+        const se = (await stockDoc(s)).series;
+        const keys = ["open", "high", "low", "close", "volume", "sma20", "sma50", "sma200", "rsi14", "macd", "macd_signal", "atr14", "bb_upper", "bb_lower", "vol_sma20"];
+        const start = Math.max(0, se.date.length - n);
+        const rows = se.date.slice(start).map((d: string, k: number) => {
+          const i = start + k;
+          return [d, ...keys.map((key) => (key === "volume" || key === "vol_sma20" ? (se[key][i] == null ? null : Math.round(se[key][i])) : r2(se[key][i])))];
+        });
+        return ok({ symbol: s, columns: ["date", ...keys], rows });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+  tool(
+    "screen_stocks",
+    "Filter the covered universe (currently Nifty 50) by computed state and fundamentals. All filters are optional and combined with AND. Returns a compact row per match.",
+    {
+      trend: z.enum(TRENDS).optional(),
+      momentum: z.enum(MOMENTUM).optional(),
+      sector: z.string().optional().describe("Exact sector name as shown in snapshots, e.g. 'Financial Services'"),
+      pattern: z.string().optional().describe("Pattern key, e.g. higher_lows, lower_highs, inside_bar, bullish_engulfing, bearish_engulfing, sma50_streak, golden_cross, death_cross, near_52w_high, near_52w_low, volume_spike, bb_squeeze"),
+      max_pe: z.number().optional(),
+      min_roe: z.number().optional().describe("Fraction, 0.15 = 15%"),
+      sort_by: z.enum(SORTABLE).optional(),
+      descending: z.boolean().optional().describe("Default true"),
+      limit: z.number().int().optional().describe("1–50, default 15"),
+    },
+    async (f) => {
+      try {
+        let rows = (await overview()).filter((r) =>
+          (!f.trend || r.trend === f.trend) &&
+          (!f.momentum || r.momentum === f.momentum) &&
+          (!f.sector || r.sector === f.sector) &&
+          (f.max_pe == null || (r.pe != null && r.pe > 0 && r.pe <= f.max_pe)) &&
+          (f.min_roe == null || (r.roe != null && r.roe >= f.min_roe)),
+        ).map(compactRow);
+        if (f.pattern) rows = rows.filter((r) => r.patterns.includes(f.pattern!));
+        const by = f.sort_by ?? "change_pct";
+        const desc = f.descending !== false;
+        rows.sort((a: Row, b: Row) => ((a[by] ?? -Infinity) - (b[by] ?? -Infinity)) * (desc ? -1 : 1));
+        const limit = Math.min(50, Math.max(1, Math.round(f.limit ?? 15)));
+        return ok({ matched: rows.length, rows: rows.slice(0, limit) });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+  tool(
+    "compare_stocks",
+    "Side-by-side computed snapshot rows (states, returns, levels, fundamentals) for 2–6 stocks.",
+    { symbols: z.array(z.string()).describe("2–6 NSE symbols") },
+    async ({ symbols }) => {
+      try {
+        const list = [...new Set(symbols.map(sym))];
+        if (list.length < 2 || list.length > 6) throw new Error("Provide 2–6 symbols.");
+        const rows = (await overview()).filter((r) => list.includes(r.symbol)).map(compactRow);
+        return ok({ rows, missing: list.filter((s) => !rows.some((r) => r.symbol === s)) });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+    { annotations: { readOnlyHint: true } },
+  ),
+];

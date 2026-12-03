@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: #0a0c0f;
+  --color-bar: #0c0e12;
+  --color-panel: #111418;
+  --color-panel-2: #151920;
+  --color-panel-3: #1a1f27;
+  --color-line: #20252d;
+  --color-line-2: #262c35;
+  --color-line-soft: #1a1f26;
+  --color-fg: #eceef1;
+  --color-soft: #c7ccd4;
+  --color-muted: #8b94a3;
+  --color-mint: #7cf0c8;
+  --color-mint-soft: #9af3d3;
+  --color-up: #5be3b0;
+  --color-down: #ff8a5b;
+  --color-down-soft: #ffb394;
+  --color-violet: #b9aeff;
+  --color-amber: #f2cf7a;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #2e5c4e;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 2px;
+  }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility card {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+
+/* Markdown rendered from the analyst */
+.prose-analyst {
+  line-height: 1.6;
+  color: #d3d8df;
+}
+.prose-analyst p {
+  margin: 0 0 0.6em;
+}
+.prose-analyst h1,
+.prose-analyst h2,
+.prose-analyst h3,
+.prose-analyst h4 {
+  margin: 1em 0 0.3em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mint-soft);
+}
+.prose-analyst ul,
+.prose-analyst ol {
+  margin: 0 0 0.6em;
+  padding-left: 1.2em;
+}
+.prose-analyst ul {
+  list-style: disc;
+}
+.prose-analyst ol {
+  list-style: decimal;
+}
+.prose-analyst li {
+  margin: 0.2em 0;
+}
+.prose-analyst strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.prose-analyst code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--color-panel-3);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose-analyst table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.4em 0 0.8em;
+  font-size: 12px;
+  display: block;
+  overflow-x: auto;
+}
+.prose-analyst th,
+.prose-analyst td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-line-soft);
+  white-space: nowrap;
+}
+.prose-analyst th {
+  color: var(--color-muted);
+  font-weight: 500;
+}
