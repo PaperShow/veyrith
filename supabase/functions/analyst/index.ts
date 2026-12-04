@@ -9,6 +9,7 @@
 import Anthropic from "npm:@anthropic-ai/sdk@1.16.0";
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.120.0";
 import { SYSTEM_PROMPT } from "./prompt.ts";
+import { PORTFOLIO_TOOL_NAMES, PORTFOLIO_TOOLS, restClient, runPortfolioTool } from "./portfolio.ts";
 import { runTool, TOOLS } from "./tools.ts";
 
 type MessageParam = Anthropic.Beta.BetaMessageParam;
@@ -44,6 +45,7 @@ Deno.serve(async (req) => {
   );
   const { data: userData, error: userErr } = await db.auth.getUser(authHeader.replace(/^Bearer\s+/i, ""));
   if (userErr || !userData.user) return json({ error: "Not signed in" }, 401);
+  const rest = restClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, authHeader.replace(/^Bearer\s+/i, ""));
 
   let body: { prompt?: unknown; messages?: unknown; symbol?: unknown };
   try {
@@ -70,7 +72,7 @@ Deno.serve(async (req) => {
         model: MODEL,
         max_tokens: 16000,
         system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-        tools: TOOLS,
+        tools: [...TOOLS, ...PORTFOLIO_TOOLS] as Anthropic.Beta.BetaTool[],
         messages,
         output_config: { effort: "medium" },
         cache_control: { type: "ephemeral" },
@@ -101,7 +103,9 @@ Deno.serve(async (req) => {
         toolUses.map(async (t): Promise<Anthropic.Beta.BetaToolResultBlockParam> => {
           toolsUsed.push({ name: t.name, input: t.input });
           try {
-            const out = await runTool(db, t.name, t.input);
+            const out = PORTFOLIO_TOOL_NAMES.includes(t.name)
+              ? await runPortfolioTool(rest, t.name, (t.input ?? {}) as Record<string, unknown>)
+              : await runTool(db, t.name, t.input);
             return { type: "tool_result", tool_use_id: t.id, content: JSON.stringify(out) };
           } catch (e) {
             return { type: "tool_result", tool_use_id: t.id, is_error: true, content: String((e as Error).message ?? e) };

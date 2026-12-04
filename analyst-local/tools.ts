@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
+import { PORTFOLIO_TOOLS, PORTFOLIO_TOOL_NAMES, runPortfolioTool, type Rest } from "../supabase/functions/analyst/portfolio.ts";
 
 const DEMO_DIR = join(import.meta.dirname, "..", "web", "public", "demo");
 const SYMBOL_RE = /^[A-Z0-9&-]{1,20}$/;
@@ -57,7 +58,7 @@ const fail = (e: unknown) => ({ content: [{ type: "text" as const, text: String(
 
 const r2 = (x: number | null | undefined) => (x == null ? null : Math.round(x * 100) / 100);
 
-export const TOOL_NAMES = ["get_stock_snapshot", "get_price_history", "screen_stocks", "compare_stocks", "get_news", "get_events", "search_news"];
+export const TOOL_NAMES = ["get_stock_snapshot", "get_price_history", "screen_stocks", "compare_stocks", "get_news", "get_events", "search_news", ...PORTFOLIO_TOOL_NAMES];
 
 const NEWS_DIR = join(DEMO_DIR, "news");
 
@@ -257,3 +258,33 @@ export const localTools = [
     { annotations: { readOnlyHint: true } },
   ),
 ];
+
+// Paper-trading tools (M4). Same logic as the deployed function (supabase/functions/analyst/portfolio.ts),
+// querying Supabase as the signed-in user; `rest` is null when the app runs without Supabase or signed out.
+const describe = (name: string) => PORTFOLIO_TOOLS.find((t) => t.name === name)!.description;
+const deploymentArg = z.string().optional().describe("Optional: a deployment's name (or part of it) or id. Omit for all.");
+
+export function portfolioTools(rest: Rest | null) {
+  const run = async (name: string, input: Record<string, unknown>) => {
+    try {
+      if (!rest) throw new Error("Paper trading needs Supabase and a signed-in user (it isn't available in local-data mode).");
+      return ok(await runPortfolioTool(rest, name, input));
+    } catch (e) {
+      return fail(e);
+    }
+  };
+  return [
+    tool("get_portfolio", describe("get_portfolio"), { deployment: deploymentArg }, (i) => run("get_portfolio", i),
+      { annotations: { readOnlyHint: true } }),
+    tool("get_orders", describe("get_orders"), {
+      deployment: deploymentArg,
+      days: z.number().int().optional().describe("Decision sessions within this many days, 1–90. Default 10."),
+      status: z.enum(["approved", "rejected", "filled", "cancelled"]).optional(),
+    }, (i) => run("get_orders", i), { annotations: { readOnlyHint: true } }),
+    tool("get_risk_events", describe("get_risk_events"), {
+      deployment: deploymentArg,
+      days: z.number().int().optional().describe("1–180, default 30"),
+      severity: z.enum(["info", "warn", "alert"]).optional().describe("Optional minimum: warn includes alert"),
+    }, (i) => run("get_risk_events", i), { annotations: { readOnlyHint: true } }),
+  ];
+}

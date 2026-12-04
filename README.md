@@ -10,7 +10,7 @@ An analysis workspace for Indian equities (NSE/BSE). It covers price action, pat
 worker/ (Python)                    supabase/                       web/ (React)
  providers/  ── DataProvider ──▶    Postgres (RLS)  ◀── reads ───   Markets · Analyze · Screener
    yfinance (now)                     instruments, daily_bars,       │
-   kite/upstox (later)                indicators, fundamentals,      ▼
+   kite/upstox (later)   r             indicators, fundamentals,      ▼
  indicators.py  SMA/EMA/RSI/MACD/     snapshots, index_quotes      functions/analyst  (Claude)
                 ATR/Bollinger         stock_overview (view)          tools: snapshot, price
  patterns.py    swing structure,                                     history, screen, compare

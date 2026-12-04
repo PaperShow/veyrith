@@ -12,7 +12,7 @@ Veyrith is an analysis workspace for Indian equities, growing step by step into 
 | M1 | Analyze workspace, Markets, Screener, Claude Analyst | Built | [milestone-1-analyze-and-analyst.md](milestone-1-analyze-and-analyst.md) |
 | M2 | Strategy Lab: rules, backtests, walk-forward, critique | Built, decisions pending | [milestone-2-strategy-lab.md](milestone-2-strategy-lab.md) |
 | M3 | News, events and sentiment | Built (filings deferred to M5) | [milestone-3-news-and-sentiment.md](milestone-3-news-and-sentiment.md) |
-| M4 | Risk engine, portfolio and paper trading | Planned | [milestone-4-risk-and-paper-trading.md](milestone-4-risk-and-paper-trading.md) |
+| M4 | Risk engine, portfolio and paper trading | Built; paper run (2+ months) to start | [milestone-4-risk-and-paper-trading.md](milestone-4-risk-and-paper-trading.md) |
 | M5 | Broker integration and controlled live trading | Planned | [milestone-5-broker-and-live.md](milestone-5-broker-and-live.md) |
 | M6 | Expansion: F&O/options, regimes, ML, wider universe | Planned | [milestone-6-expansion.md](milestone-6-expansion.md) |
 

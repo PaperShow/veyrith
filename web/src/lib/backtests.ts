@@ -100,6 +100,7 @@ export interface Run {
   results: Results | null;
   created_at: string;
   finished_at: string | null;
+  critique_reviewed_at?: string | null;
 }
 
 export type RunSummary = Pick<Run, "id" | "strategy_id" | "strategy_name" | "status" | "error" | "created_at" | "finished_at"> & {

@@ -38,10 +38,12 @@ const LOCAL_NOT_RUNNING =
 /** Local mode: Vite proxies /api to analyst-local/server.ts, which uses your Claude subscription. */
 async function askLocal(prompt: string, sessionId: string | null, symbol?: string): Promise<AnalystResponse> {
   let res: Response;
+  // Signed in: pass the session token so the paper-trading tools can read this user's own data (RLS).
+  const token = supabase ? (await supabase.auth.getSession()).data.session?.access_token : undefined;
   try {
     res = await fetch("/api/analyst", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify({ prompt, session_id: sessionId, symbol }),
     });
   } catch {
@@ -64,6 +66,12 @@ function toolLabel(t: ToolUse): string {
       return "Screened Nifty 50";
     case "compare_stocks":
       return `Compared ${Array.isArray(i.symbols) ? i.symbols.join(", ") : ""}`;
+    case "get_portfolio":
+      return `Portfolio${i.deployment ? ` · ${i.deployment}` : ""}`;
+    case "get_orders":
+      return `Orders${i.deployment ? ` · ${i.deployment}` : ""}`;
+    case "get_risk_events":
+      return "Risk log";
     default:
       return t.name;
   }

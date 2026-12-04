@@ -11,6 +11,7 @@ const NAV = [
   { to: "/analyze", label: "Analyze" },
   { to: "/screener", label: "Screener" },
   { to: "/strategy-lab", label: "Strategy Lab" },
+  { to: "/portfolio", label: "Portfolio" },
 ];
 
 function SymbolSearch() {

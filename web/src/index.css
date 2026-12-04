@@ -116,3 +116,125 @@
   color: var(--color-muted);
   font-weight: 500;
 }
+
+/* ------------------------------------------------------------------ landing page */
+
+.lp-hero {
+  --sx: 50%;
+  --sy: 40%;
+  background:
+    radial-gradient(600px circle at var(--sx) var(--sy), rgba(124, 240, 200, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 50% 0%, rgba(185, 174, 255, 0.08), transparent 70%);
+}
+.lp-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+.lp-gradient-text {
+  background: linear-gradient(100deg, #ECEEF1 10%, #7CF0C8 45%, #B9AEFF 75%, #ECEEF1 95%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lp-sheen 9s ease-in-out infinite;
+}
+.lp-wipe {
+  clip-path: inset(-0.2em 100% -0.2em 0);
+  filter: blur(8px);
+  animation: lp-sheen 9s ease-in-out infinite, lp-wipe 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.75s forwards;
+}
+
+.lp-letter {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.45em) rotate(4deg);
+  animation: lp-letter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.lp-fade-up { opacity: 0; animation: lp-fade-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.lp-fade-down { opacity: 0; animation: lp-fade-down 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards; }
+
+.lp-rot { transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.7s, filter 0.7s; }
+.lp-rot[data-state="in"] { transform: translateY(0); opacity: 1; filter: blur(0); color: var(--color-soft); }
+.lp-rot[data-state="out"] { transform: translateY(-110%); opacity: 0; filter: blur(6px); }
+.lp-rot[data-state="wait"] { transform: translateY(110%); opacity: 0; filter: blur(6px); transition: none; }
+
+.lp-magnetic { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s; will-change: transform; }
+.lp-shine { overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 10px 40px -10px rgba(124, 240, 200, 0.45); }
+.lp-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(124, 240, 200, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: lp-shine 3.6s ease-in-out 2.2s infinite;
+}
+
+.lp-scroll-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--color-mint);
+  animation: lp-scroll 2s ease-in-out infinite;
+}
+
+.lp-marquee { mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.lp-marquee-track { animation: lp-marquee 40s linear infinite; }
+.lp-marquee:hover .lp-marquee-track { animation-play-state: paused; }
+
+.lp-reveal { opacity: 0; transform: translateY(36px); filter: blur(6px); transition: opacity 1s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1s; }
+.lp-reveal.is-in { opacity: 1; transform: none; filter: none; }
+
+.lp-tilt { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s; transform-style: preserve-3d; }
+.lp-tilt:hover { border-color: #2a3a36; }
+.lp-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 240, 200, 0.08), transparent 60%);
+}
+.lp-tilt:hover .lp-spot { opacity: 1; }
+
+.lp-candle { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); opacity: 0; animation: lp-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.lp-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lp-draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.6s forwards; }
+.lp-bar { transform: scaleY(0); animation: lp-bar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.lp-pop { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: lp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.lp-ring { animation: lp-ring 1.6s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+.lp-breathe { transform-box: fill-box; transform-origin: center; animation: lp-breathe 3s ease-in-out infinite; }
+.lp-breathe-soft { animation: lp-breathe-soft 4s ease-in-out infinite; }
+
+.lp-orbit { animation: lp-spin 14s linear infinite; }
+.lp-orbit-rev { animation: lp-spin 10s linear infinite reverse; }
+.lp-orbit-slow { animation: lp-spin 24s linear infinite; }
+
+@keyframes lp-letter { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes lp-fade-up { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes lp-fade-down { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes lp-sheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes lp-shine { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@keyframes lp-scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+@keyframes lp-marquee { to { transform: translateX(-50%); } }
+@keyframes lp-grow { to { transform: scaleY(1); opacity: 1; } }
+@keyframes lp-draw { to { stroke-dashoffset: 0; } }
+@keyframes lp-bar { to { transform: scaleY(1); } }
+@keyframes lp-pop { to { transform: scale(1); } }
+@keyframes lp-ring { to { stroke-dashoffset: 0; } }
+@keyframes lp-wipe { to { clip-path: inset(-0.2em 0 -0.2em 0); filter: blur(0); } }
+@keyframes lp-breathe { 0%, 100% { opacity: 0.6; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes lp-breathe-soft { 0%, 100% { transform: scale(1.6); } 50% { transform: scale(1.72); } }
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before, .lp *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .lp-marquee-track, .lp-orbit, .lp-orbit-rev, .lp-orbit-slow { animation: none !important; }
+}

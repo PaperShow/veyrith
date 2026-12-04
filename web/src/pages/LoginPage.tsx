@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { Label, LogoMark } from "../components/ui";
 import { supabase } from "../lib/supabase";
 
@@ -25,11 +26,15 @@ export function LoginPage() {
   const field = "h-11 w-full rounded-[11px] border border-line-2 bg-[#0E1115] px-3.5 text-[14px] text-fg outline-none focus:border-[#2E5C4E]";
 
   return (
-    <div className="grid min-h-screen place-items-center px-4">
-      <div className="card flex w-full max-w-[400px] flex-col gap-6 p-7">
-        <div className="flex items-center gap-2.5">
-          <LogoMark />
-          <span className="text-lg font-semibold">Veyrith</span>
+    <div className="lp-hero relative grid min-h-screen place-items-center px-4">
+      <div className="lp-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="lp-fade-up card relative flex w-full max-w-[400px] flex-col gap-6 p-7">
+        <div className="flex items-center justify-between gap-2.5">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="Back to the Veyrith home page">
+            <LogoMark />
+            <span className="text-lg font-semibold">Veyrith</span>
+          </Link>
+          <Link to="/" className="text-xs text-muted hover:text-fg">← Back</Link>
         </div>
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold">Sign in</h1>

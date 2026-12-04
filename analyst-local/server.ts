@@ -7,16 +7,35 @@
 // For personal use on your own machine only. The deployed app uses the
 // Supabase `analyst` function with an API key.
 
+import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { join } from "node:path";
 import { createSdkMcpServer, query } from "@anthropic-ai/claude-agent-sdk";
+import { restClient } from "../supabase/functions/analyst/portfolio.ts";
 import { SYSTEM_PROMPT } from "../supabase/functions/analyst/prompt.ts";
-import { TOOL_NAMES, localTools } from "./tools.ts";
+import { TOOL_NAMES, localTools, portfolioTools } from "./tools.ts";
 
 const PORT = Number(process.env.ANALYST_PORT ?? 8787);
 const MODEL = process.env.ANALYST_MODEL ?? "claude-opus-5-5";
 
-const veyrith = createSdkMcpServer({ name: "veyrith", version: "0.1.0", tools: localTools, alwaysLoad: true });
 const ALLOWED = TOOL_NAMES.map((n) => `mcp__veyrith__${n}`);
+
+// Supabase URL and the public anon key, read from web/.env (never the service-role key, and never
+// copied into the environment of the Claude Code child process). Paper-trading tools query as the
+// signed-in user whose token the web app sends, so row-level security applies.
+function webEnv(): Record<string, string> {
+  try {
+    const out: Record<string, string> = {};
+    for (const line of readFileSync(join(import.meta.dirname, "..", "web", ".env"), "utf8").split("\n")) {
+      const m = line.match(/^\s*(VITE_SUPABASE_URL|VITE_SUPABASE_ANON_KEY)\s*=\s*(.*?)\s*$/);
+      if (m && m[2]) out[m[1]] = m[2].replace(/^["']|["']$/g, "");
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+const WEB = webEnv();
 
 // Use the subscription login, not an API key that happens to be in the environment.
 const childEnv: Record<string, string | undefined> = { ...process.env };
@@ -49,6 +68,11 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   if (!prompt || prompt.length > 40000) return send(res, 400, { error: "prompt must be 1–40000 characters" });
   const resume = typeof body.session_id === "string" && /^[0-9a-f-]{36}$/i.test(body.session_id) ? body.session_id : undefined;
   const symbol = typeof body.symbol === "string" && /^[A-Z0-9&-]{1,20}$/.test(body.symbol) ? body.symbol : null;
+  const token = (req.headers.authorization ?? "").replace(/^Bearer\s+/i, "");
+  const rest = token && WEB.VITE_SUPABASE_URL && WEB.VITE_SUPABASE_ANON_KEY
+    ? restClient(WEB.VITE_SUPABASE_URL, WEB.VITE_SUPABASE_ANON_KEY, token)
+    : null;
+  const veyrith = createSdkMcpServer({ name: "veyrith", version: "0.1.0", tools: [...localTools, ...portfolioTools(rest)], alwaysLoad: true });
 
   const contextLine = `[Context: today is ${new Date().toISOString().slice(0, 10)}${symbol ? `; user is viewing ${symbol}` : ""}]`;
   const toolsUsed: { name: string; input: unknown }[] = [];

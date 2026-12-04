@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnalystPanel, type AnalystContext } from "../components/AnalystPanel";
+import { DeployPanel } from "../components/portfolio/DeployPanel";
 import { Results } from "../components/strategy/Results";
 import { RuleBuilder } from "../components/strategy/RuleBuilder";
 import { CardTitle, ErrorNote, Label, Pill, SparkIcon } from "../components/ui";
@@ -107,6 +108,8 @@ export function StrategyLabPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [showAnalyst, setShowAnalyst] = useState(false);
+  const [showDeploy, setShowDeploy] = useState(false);
+  const [critiqueAsked, setCritiqueAsked] = useState<Set<string>>(new Set());
 
   const refresh = useCallback(async () => {
     try {
@@ -190,6 +193,7 @@ export function StrategyLabPage() {
       const r = await enqueueRun(current.def, settings, id);
       setRun(r);
       setShowAnalyst(false);
+      setShowDeploy(false);
       void refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -203,6 +207,7 @@ export function StrategyLabPage() {
     setSettings({ ...clone(DEFAULT_SETTINGS), ...r.settings });
     setDirty(false);
     setShowAnalyst(false);
+    setShowDeploy(false);
   }
 
   const analystContext: AnalystContext | undefined = useMemo(() => {
@@ -269,8 +274,13 @@ export function StrategyLabPage() {
             {Object.entries(TEMPLATES).map(([k, t]) => <option key={k} value={k}>{t.name}</option>)}
           </select>
           {run?.results && (
-            <button type="button" onClick={() => setShowAnalyst(true)} className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[11px] border border-line-2 bg-panel-2 px-4 text-[13px] text-soft hover:text-fg">
+            <button type="button" onClick={() => { setShowAnalyst(true); setCritiqueAsked((s) => new Set(s).add(run.id)); }} className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[11px] border border-line-2 bg-panel-2 px-4 text-[13px] text-soft hover:text-fg">
               <SparkIcon size={14} className="text-violet" /> Ask analyst to critique
+            </button>
+          )}
+          {run?.status === "done" && run.results && !dirty && (
+            <button type="button" onClick={() => setShowDeploy(true)} className="h-10 cursor-pointer rounded-[11px] border border-[#2E5C4E] bg-[#16302A] px-4 text-[13px] font-medium text-mint-soft">
+              Deploy to paper…
             </button>
           )}
           <button type="button" disabled={busy || !dirty} onClick={() => void save()} className="h-10 cursor-pointer rounded-[11px] border border-line-2 bg-panel-2 px-4 text-[13px] text-soft hover:text-fg disabled:cursor-default disabled:opacity-40">
@@ -380,6 +390,9 @@ export function StrategyLabPage() {
           {run && run.status !== "done" && <RunStatus run={run} />}
           {run?.status === "done" && run.results && (
             <>
+              {showDeploy && (
+                <DeployPanel key={run.id} run={run} critiqueAsked={critiqueAsked.has(run.id)} onRunChanged={setRun} onClose={() => setShowDeploy(false)} />
+              )}
               {showAnalyst && analystContext && (
                 <AnalystPanel key={run.id} context={analystContext} className="max-h-[640px]" />
               )}
